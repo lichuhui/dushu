@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "@botiverse/raft-ui/styles.css";
+
+@source "../node_modules/@botiverse/raft-ui/dist/**/*.{js,mjs}";
+@source "../index.html";
+@source "./**/*.{ts,tsx}";
+
+/* Local font files (no Google Fonts request at runtime). Raft ships these
+   tokens in fonts.css; we restate them with the same fallback stack so CJK
+   copy falls back to PingFang / YaHei / Noto Sans SC in the same order. */
+:where(:root) {
+  --heading-font:
+    "Space Grotesk Variable", "Space Grotesk", Arial, "Helvetica Neue", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui,
+    sans-serif;
+  --sans-font:
+    "Space Grotesk Variable", "Space Grotesk", Arial, "Helvetica Neue", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui,
+    sans-serif;
+  --mono-font: "Space Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--layer-frame, #f5f2e8);
+  font-family: var(--sans-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prototype-only helpers: window chrome hit areas and title-bar drag strip. */
+[data-prototype-window-control] {
+  -webkit-app-region: no-drag;
+}
+
+/* The native title bar is removed; the custom top bar is the window's drag region. */
+[data-tauri-drag-region] {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+[data-tauri-drag-region] button,
+[data-tauri-drag-region] a,
+[data-tauri-drag-region] input,
+[data-tauri-drag-region] [role="button"] {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--primary, #e8a400) 35%, transparent);
+}

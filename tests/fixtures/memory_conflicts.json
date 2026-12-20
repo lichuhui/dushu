@@ -1,0 +1,103 @@
+{
+  "fixture_version": "memory-conflicts-2026-12-19",
+  "sanitized": true,
+  "description": "脱敏的冲突事实分类样例；不包含真实个人数据或凭据",
+  "cases": [
+    {
+      "id": "cf-001",
+      "fact_key": "project.budget",
+      "existing": ["项目预算为 38 万元"],
+      "incoming": "项目预算为 38 万元",
+      "supersedes": false,
+      "expected": "duplicate"
+    },
+    {
+      "id": "cf-002",
+      "fact_key": "project.budget",
+      "existing": ["项目预算为 38 万元"],
+      "incoming": "项目预算为 42 万元",
+      "supersedes": true,
+      "expected": "supersedes"
+    },
+    {
+      "id": "cf-003",
+      "fact_key": "project.budget",
+      "existing": ["项目预算为 38 万元"],
+      "incoming": "项目预算为 42 万元",
+      "supersedes": false,
+      "expected": "disputed"
+    },
+    {
+      "id": "cf-004",
+      "fact_key": "project.owner",
+      "existing": [],
+      "incoming": "项目负责人是林舟",
+      "supersedes": false,
+      "expected": "new"
+    },
+    {
+      "id": "cf-005",
+      "fact_key": "field.visit",
+      "existing": ["现场踏勘定在周二上午"],
+      "incoming": "现场踏勘定在周二上午 ",
+      "supersedes": false,
+      "expected": "duplicate"
+    },
+    {
+      "id": "cf-006",
+      "fact_key": "field.visit",
+      "existing": ["现场踏勘定在周二上午"],
+      "incoming": "现场踏勘改到周四下午",
+      "supersedes": true,
+      "expected": "supersedes"
+    },
+    {
+      "id": "cf-007",
+      "fact_key": "field.visit",
+      "existing": ["现场踏勘定在周二上午"],
+      "incoming": "现场踏勘改到周四下午",
+      "supersedes": false,
+      "expected": "disputed"
+    },
+    {
+      "id": "cf-008",
+      "fact_key": "material.steel",
+      "existing": [],
+      "incoming": "轻钢龙骨采用 75 系列",
+      "supersedes": false,
+      "expected": "new"
+    },
+    {
+      "id": "cf-009",
+      "fact_key": "material.steel",
+      "existing": ["轻钢龙骨采用 75 系列"],
+      "incoming": "轻钢龙骨采用 75 系列",
+      "supersedes": false,
+      "expected": "duplicate"
+    },
+    {
+      "id": "cf-010",
+      "fact_key": "material.steel",
+      "existing": ["轻钢龙骨采用 75 系列"],
+      "incoming": "轻钢龙骨采用 50 系列",
+      "supersedes": true,
+      "expected": "supersedes"
+    },
+    {
+      "id": "cf-011",
+      "fact_key": "material.steel",
+      "existing": ["轻钢龙骨采用 75 系列"],
+      "incoming": "轻钢龙骨采用 50 系列",
+      "supersedes": false,
+      "expected": "disputed"
+    },
+    {
+      "id": "cf-012",
+      "fact_key": "task.deadline",
+      "existing": [],
+      "incoming": "验收材料需在周五前提交",
+      "supersedes": false,
+      "expected": "new"
+    }
+  ]
+}

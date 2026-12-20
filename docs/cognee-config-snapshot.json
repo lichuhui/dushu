@@ -1,0 +1,50 @@
+{
+  "cognee_release": "1.6.16",
+  "data_layout": {
+    "cache_root": "<data_dir>/cognee/cache",
+    "data_root": "<data_dir>/cognee/data",
+    "file_key_path": "<data_dir>/keys/cognee-file.key",
+    "logs_root": "<data_dir>/cognee/logs",
+    "system_root": "<data_dir>/cognee/system"
+  },
+  "embedding_configuration": {
+    "model": "Cognee default (downloaded local model is Step 04 work)",
+    "note": "No embedding or LLM API key is bundled; graph-building pipelines are not exercised offline in Step 03.",
+    "provider": "Cognee default (not pinned in P0; no model configured yet)"
+  },
+  "file_encryption": {
+    "key_custody": "32-byte key in keys/cognee-file.key, DPAPI-wrapped on Windows; exported to the process environment in memory only",
+    "mechanism": "Cognee application-layer envelope encryption (FILE_ENCRYPTION_ENABLED=true)",
+    "provider": "local",
+    "scope": "objects under Cognee DATA_ROOT_DIRECTORY"
+  },
+  "metadata_database_encryption": {
+    "key_custody": "keys/metadata.key, DPAPI-wrapped on Windows",
+    "limitation": "Not full-database page encryption: SQLCipher has no Windows CPython 3.12 wheel; non-sensitive identifiers remain plaintext columns.",
+    "mechanism": "SQLite metadata DB with application-side AES-256-GCM column encryption (EncryptedText)"
+  },
+  "native_components": {
+    "alembic": "1.20.1",
+    "cryptography": "50.0.2",
+    "lancedb": "0.39.0",
+    "onnxruntime": "1.32.0",
+    "pyarrow": "26.0.1",
+    "pydantic": "2.14.4",
+    "pylance": "12.0.0",
+    "sqlalchemy": "2.0.59"
+  },
+  "pin": "cognee==1.6.16",
+  "python": "3.12 (uv-managed private runtime)",
+  "schema": "dushu.cognee-config.v1",
+  "security_switches": {
+    "COGNEE_TRACING_ENABLED": "false",
+    "DEFAULT_USER_EMAIL": "unset (adapter always passes an explicit Cognee user)",
+    "ENABLE_BACKEND_ACCESS_CONTROL": "true (forced; never rely on Cognee default)",
+    "ENABLE_TELEMETRY": "false"
+  },
+  "storage_backends": {
+    "graph": "ladybug (Cognee default provider)",
+    "relational": "sqlite (Cognee default provider)",
+    "vector": "lancedb (Cognee default provider)"
+  }
+}

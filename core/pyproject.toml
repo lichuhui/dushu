@@ -1,0 +1,68 @@
+[project]
+name = "dushu-core"
+version = "0.0.0"
+description = "Dushu local core service: application API, ACL enforcement, durable jobs, retrieval orchestration."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.168.1",
+    "uvicorn==0.58.0",
+    "alembic==1.20.1",
+    "sqlalchemy==2.0.59",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "cryptography==50.0.2",
+    "cognee==1.6.16",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "httpx==0.29.0",
+    "anyio==4.16.0",
+    "ruff==0.17.7",
+]
+
+# The core service runs from a private, complete CPython runtime shipped with the
+# desktop app. It is executed in place, never installed into site-packages, so uv
+# must not try to build the project itself.
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "security: security-boundary evidence; requires a disposable data directory",
+    "integration: exercises a real persisted store",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+omit = ["app/migrations/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 0
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["app/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests deliberately spawn child processes, bind loopback sockets and fetch from 127.0.0.1.
+"tests/**" = ["S104", "S105", "S106", "S108", "S310", "S603", "S607"]

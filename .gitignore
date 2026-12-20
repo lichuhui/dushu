@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+.vite/
+*.local
+
+# frontend build & coverage
+dist/
+coverage/
+*.tsbuildinfo
+
+# Rust / Tauri build output & generated runtime
+target/
+src-tauri/gen/
+src-tauri/resources/runtime/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# verification & step backups (generated)
+artifacts/
+.plan-backups/
+*.log
+
+# local environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.pid
+
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

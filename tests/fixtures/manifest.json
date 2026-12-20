@@ -1,0 +1,61 @@
+{
+  "manifest_version": "1",
+  "fixture_version": "fixtures-2026-12-18",
+  "sanitized": true,
+  "contains_real_personal_data": false,
+  "contains_secrets": false,
+  "scope": "最小样例集：只用于验证工程契约与导入/引用/冲突链路，不替代 300 条验收集",
+  "documents": [
+    {
+      "id": "fx-001",
+      "path": "tests/fixtures/docs/mini-alpha.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "bytes": 1122,
+      "sha256": "3348e16576bd2c6997ae4b0c3615f95283f89b9b9aa12e389bb6339e3a9e6d8c",
+      "purpose": "项目决定与数字基线；用于导入、引用与项目接续样例"
+    },
+    {
+      "id": "fx-002",
+      "path": "tests/fixtures/docs/mini-beta.txt",
+      "media_type": "text/plain",
+      "data_class": "L1",
+      "bytes": 974,
+      "sha256": "75e0d86453e7fd6417e8fb4abea0803560951a16d72860cc526f1726de992f5c",
+      "purpose": "同一事实的口径澄清与待办；用于冲突/历史事实样例"
+    }
+  ],
+  "conflict_fixtures": [
+    {
+      "id": "fx-conflicts-001",
+      "path": "tests/fixtures/memory_conflicts.json",
+      "media_type": "application/json",
+      "data_class": "L1",
+      "bytes": 2819,
+      "sha256": "f2f938c9614b0adc665285fa9eea18d8e835ee1ee9580baaf3a27cacbfa741ce",
+      "purpose": "冲突事实分类标签集；用于显式保存冲突保留与 >=90% 分类准确率验证"
+    }
+  ],
+  "prohibited_patterns": [
+    "password\\s*[:=]",
+    "BEGIN [A-Z ]*PRIVATE KEY",
+    "AKIA[0-9A-Z]{16}",
+    "gh[pousr]_[A-Za-z0-9]{20,}",
+    "sk-[A-Za-z0-9]{20,}"
+  ],
+  "quality_baseline": {
+    "target_documents": 100,
+    "target_sessions": 50,
+    "target_questions": 300,
+    "question_breakdown": {
+      "exact": 80,
+      "semantic": 60,
+      "multi_hop": 60,
+      "temporal": 30,
+      "summary": 30,
+      "unanswerable": 40
+    },
+    "present_documents": 2,
+    "status": "incomplete-by-design: Step 01 只交付最小样例，验收集在 Step 06/12 补齐"
+  }
+}

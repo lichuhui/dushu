@@ -1,0 +1,4166 @@
+{
+  "dataset_id": "dushu-eval-knowledge-v1",
+  "version": "1.1",
+  "frozen": true,
+  "created_at": "2026-12-18",
+  "locale": "zh-CN",
+  "description": "脱敏合成的 300 题冻结验收问题集，配套 100 篇站点档案文档（24 篇答案来源 + 76 篇干扰文档）与 50 段会话。",
+  "categories": {
+    "exact": 80,
+    "semantic": 60,
+    "multihop": 60,
+    "temporal": 30,
+    "summary": 30,
+    "unanswerable": 40
+  },
+  "metrics_targets": {
+    "recall_at_10": 0.85,
+    "multihop_recall_at_10": 0.8,
+    "citation_support_rate": 0.95,
+    "unsupported_factual_claim_rate_max": 0.03,
+    "correct_refusal_rate": 0.95
+  },
+  "documents": [
+    {
+      "key": "doc-01",
+      "title": "松岭观测站档案",
+      "filename": "doc-01.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "松岭观测站的架设海拔为 1800 米。\n\n松岭观测站安装了 12 块太阳能电池板。\n\n松岭观测站的备件库存放 40 套绝缘工具。\n\n松岭观测站使用 101 号专用中继信道回传监测数据。\n\n松岭观测站的方案评审日期为 2026-01-05。"
+    },
+    {
+      "key": "doc-02",
+      "title": "鹿鸣观测站档案",
+      "filename": "doc-02.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "鹿鸣观测站的架设海拔为 1837 米。\n\n鹿鸣观测站安装了 13 块太阳能电池板。\n\n鹿鸣观测站的备件库存放 43 套绝缘工具。\n\n鹿鸣观测站使用 102 号专用中继信道回传监测数据。\n\n鹿鸣观测站的方案评审日期为 2026-01-19。"
+    },
+    {
+      "key": "doc-03",
+      "title": "青禾观测站档案",
+      "filename": "doc-03.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "青禾观测站的架设海拔为 1874 米。\n\n青禾观测站安装了 14 块太阳能电池板。\n\n青禾观测站的备件库存放 46 套绝缘工具。\n\n青禾观测站使用 103 号专用中继信道回传监测数据。\n\n青禾观测站的方案评审日期为 2026-02-02。"
+    },
+    {
+      "key": "doc-04",
+      "title": "赤岩观测站档案",
+      "filename": "doc-04.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "赤岩观测站的架设海拔为 1911 米。\n\n赤岩观测站安装了 15 块太阳能电池板。\n\n赤岩观测站的备件库存放 49 套绝缘工具。\n\n赤岩观测站使用 104 号专用中继信道回传监测数据。\n\n赤岩观测站的方案评审日期为 2026-02-16。"
+    },
+    {
+      "key": "doc-05",
+      "title": "白榆观测站档案",
+      "filename": "doc-05.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "白榆观测站的架设海拔为 1948 米。\n\n白榆观测站安装了 16 块太阳能电池板。\n\n白榆观测站的备件库存放 52 套绝缘工具。\n\n白榆观测站使用 105 号专用中继信道回传监测数据。\n\n白榆观测站的方案评审日期为 2026-03-02。"
+    },
+    {
+      "key": "doc-06",
+      "title": "沧澜观测站档案",
+      "filename": "doc-06.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "沧澜观测站的架设海拔为 1985 米。\n\n沧澜观测站安装了 17 块太阳能电池板。\n\n沧澜观测站的备件库存放 55 套绝缘工具。\n\n沧澜观测站使用 106 号专用中继信道回传监测数据。\n\n沧澜观测站的方案评审日期为 2026-03-16。"
+    },
+    {
+      "key": "doc-07",
+      "title": "云岫观测站档案",
+      "filename": "doc-07.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "云岫观测站的架设海拔为 2022 米。\n\n云岫观测站安装了 18 块太阳能电池板。\n\n云岫观测站的备件库存放 58 套绝缘工具。\n\n云岫观测站使用 107 号专用中继信道回传监测数据。\n\n云岫观测站的方案评审日期为 2026-03-30。"
+    },
+    {
+      "key": "doc-08",
+      "title": "墨池观测站档案",
+      "filename": "doc-08.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "墨池观测站的架设海拔为 2059 米。\n\n墨池观测站安装了 19 块太阳能电池板。\n\n墨池观测站的备件库存放 61 套绝缘工具。\n\n墨池观测站使用 108 号专用中继信道回传监测数据。\n\n墨池观测站的方案评审日期为 2026-04-13。"
+    },
+    {
+      "key": "doc-09",
+      "title": "丹霞观测站档案",
+      "filename": "doc-09.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "丹霞观测站的架设海拔为 2096 米。\n\n丹霞观测站安装了 20 块太阳能电池板。\n\n丹霞观测站的备件库存放 64 套绝缘工具。\n\n丹霞观测站使用 109 号专用中继信道回传监测数据。\n\n丹霞观测站的方案评审日期为 2026-04-27。"
+    },
+    {
+      "key": "doc-10",
+      "title": "星槎观测站档案",
+      "filename": "doc-10.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "星槎观测站的架设海拔为 2133 米。\n\n星槎观测站安装了 21 块太阳能电池板。\n\n星槎观测站的备件库存放 67 套绝缘工具。\n\n星槎观测站使用 110 号专用中继信道回传监测数据。\n\n星槎观测站的方案评审日期为 2026-05-11。"
+    },
+    {
+      "key": "doc-11",
+      "title": "玉衡观测站档案",
+      "filename": "doc-11.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "玉衡观测站的架设海拔为 2170 米。\n\n玉衡观测站安装了 22 块太阳能电池板。\n\n玉衡观测站的备件库存放 70 套绝缘工具。\n\n玉衡观测站使用 111 号专用中继信道回传监测数据。\n\n玉衡观测站的方案评审日期为 2026-05-25。"
+    },
+    {
+      "key": "doc-12",
+      "title": "灵渠观测站档案",
+      "filename": "doc-12.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "灵渠观测站的架设海拔为 2207 米。\n\n灵渠观测站安装了 23 块太阳能电池板。\n\n灵渠观测站的备件库存放 73 套绝缘工具。\n\n灵渠观测站使用 112 号专用中继信道回传监测数据。\n\n灵渠观测站的方案评审日期为 2026-06-08。"
+    },
+    {
+      "key": "doc-13",
+      "title": "雁回观测站档案",
+      "filename": "doc-13.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "雁回观测站的架设海拔为 2244 米。\n\n雁回观测站安装了 24 块太阳能电池板。\n\n雁回观测站的备件库存放 76 套绝缘工具。\n\n雁回观测站使用 113 号专用中继信道回传监测数据。\n\n雁回观测站的方案评审日期为 2026-06-22。"
+    },
+    {
+      "key": "doc-14",
+      "title": "竹溪观测站档案",
+      "filename": "doc-14.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "竹溪观测站的架设海拔为 2281 米。\n\n竹溪观测站安装了 25 块太阳能电池板。\n\n竹溪观测站的备件库存放 79 套绝缘工具。\n\n竹溪观测站使用 114 号专用中继信道回传监测数据。\n\n竹溪观测站的方案评审日期为 2026-07-06。"
+    },
+    {
+      "key": "doc-15",
+      "title": "兰汀观测站档案",
+      "filename": "doc-15.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "兰汀观测站的架设海拔为 2318 米。\n\n兰汀观测站安装了 26 块太阳能电池板。\n\n兰汀观测站的备件库存放 82 套绝缘工具。\n\n兰汀观测站使用 115 号专用中继信道回传监测数据。\n\n兰汀观测站的方案评审日期为 2026-07-20。"
+    },
+    {
+      "key": "doc-16",
+      "title": "鹤鸣观测站档案",
+      "filename": "doc-16.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "鹤鸣观测站的架设海拔为 2355 米。\n\n鹤鸣观测站安装了 27 块太阳能电池板。\n\n鹤鸣观测站的备件库存放 85 套绝缘工具。\n\n鹤鸣观测站使用 116 号专用中继信道回传监测数据。\n\n鹤鸣观测站的方案评审日期为 2026-08-03。"
+    },
+    {
+      "key": "doc-17",
+      "title": "梅坞观测站档案",
+      "filename": "doc-17.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "梅坞观测站的架设海拔为 2392 米。\n\n梅坞观测站安装了 28 块太阳能电池板。\n\n梅坞观测站的备件库存放 88 套绝缘工具。\n\n梅坞观测站使用 117 号专用中继信道回传监测数据。\n\n梅坞观测站的方案评审日期为 2026-08-17。"
+    },
+    {
+      "key": "doc-18",
+      "title": "桃津观测站档案",
+      "filename": "doc-18.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "桃津观测站的架设海拔为 2429 米。\n\n桃津观测站安装了 29 块太阳能电池板。\n\n桃津观测站的备件库存放 91 套绝缘工具。\n\n桃津观测站使用 118 号专用中继信道回传监测数据。\n\n桃津观测站的方案评审日期为 2026-08-31。"
+    },
+    {
+      "key": "doc-19",
+      "title": "枫桥观测站档案",
+      "filename": "doc-19.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "枫桥观测站的架设海拔为 2466 米。\n\n枫桥观测站安装了 30 块太阳能电池板。\n\n枫桥观测站的备件库存放 94 套绝缘工具。\n\n枫桥观测站使用 119 号专用中继信道回传监测数据。\n\n枫桥观测站的方案评审日期为 2026-09-14。"
+    },
+    {
+      "key": "doc-20",
+      "title": "柳湾观测站档案",
+      "filename": "doc-20.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "柳湾观测站的架设海拔为 2503 米。\n\n柳湾观测站安装了 31 块太阳能电池板。\n\n柳湾观测站的备件库存放 97 套绝缘工具。\n\n柳湾观测站使用 120 号专用中继信道回传监测数据。\n\n柳湾观测站的方案评审日期为 2026-09-28。"
+    },
+    {
+      "key": "doc-21",
+      "title": "桂坪观测站档案",
+      "filename": "doc-21.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "桂坪观测站的架设海拔为 2540 米。\n\n桂坪观测站安装了 32 块太阳能电池板。\n\n桂坪观测站的备件库存放 100 套绝缘工具。\n\n桂坪观测站使用 121 号专用中继信道回传监测数据。\n\n桂坪观测站的方案评审日期为 2026-10-12。"
+    },
+    {
+      "key": "doc-22",
+      "title": "荷塘观测站档案",
+      "filename": "doc-22.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "荷塘观测站的架设海拔为 2577 米。\n\n荷塘观测站安装了 33 块太阳能电池板。\n\n荷塘观测站的备件库存放 103 套绝缘工具。\n\n荷塘观测站使用 122 号专用中继信道回传监测数据。\n\n荷塘观测站的方案评审日期为 2026-10-26。"
+    },
+    {
+      "key": "doc-23",
+      "title": "菊坡观测站档案",
+      "filename": "doc-23.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "菊坡观测站的架设海拔为 2614 米。\n\n菊坡观测站安装了 34 块太阳能电池板。\n\n菊坡观测站的备件库存放 106 套绝缘工具。\n\n菊坡观测站使用 123 号专用中继信道回传监测数据。\n\n菊坡观测站的方案评审日期为 2026-11-09。"
+    },
+    {
+      "key": "doc-24",
+      "title": "苇岸观测站档案",
+      "filename": "doc-24.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "苇岸观测站的架设海拔为 2651 米。\n\n苇岸观测站安装了 35 块太阳能电池板。\n\n苇岸观测站的备件库存放 109 套绝缘工具。\n\n苇岸观测站使用 124 号专用中继信道回传监测数据。\n\n苇岸观测站的方案评审日期为 2026-11-23。"
+    },
+    {
+      "key": "doc-25",
+      "title": "望舒观测站档案",
+      "filename": "doc-25.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "望舒观测站的架设海拔为 2688 米。\n\n望舒观测站安装了 36 块太阳能电池板。\n\n望舒观测站的备件库存放 112 套绝缘工具。\n\n望舒观测站使用 125 号专用中继信道回传监测数据。\n\n望舒观测站的方案评审日期为 2026-12-07。"
+    },
+    {
+      "key": "doc-26",
+      "title": "扶摇观测站档案",
+      "filename": "doc-26.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "扶摇观测站的架设海拔为 2725 米。\n\n扶摇观测站安装了 37 块太阳能电池板。\n\n扶摇观测站的备件库存放 115 套绝缘工具。\n\n扶摇观测站使用 126 号专用中继信道回传监测数据。\n\n扶摇观测站的方案评审日期为 2026-12-21。"
+    },
+    {
+      "key": "doc-27",
+      "title": "青鸾观测站档案",
+      "filename": "doc-27.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "青鸾观测站的架设海拔为 2762 米。\n\n青鸾观测站安装了 38 块太阳能电池板。\n\n青鸾观测站的备件库存放 118 套绝缘工具。\n\n青鸾观测站使用 127 号专用中继信道回传监测数据。\n\n青鸾观测站的方案评审日期为 2027-01-04。"
+    },
+    {
+      "key": "doc-28",
+      "title": "玄圃观测站档案",
+      "filename": "doc-28.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "玄圃观测站的架设海拔为 2799 米。\n\n玄圃观测站安装了 39 块太阳能电池板。\n\n玄圃观测站的备件库存放 121 套绝缘工具。\n\n玄圃观测站使用 128 号专用中继信道回传监测数据。\n\n玄圃观测站的方案评审日期为 2027-01-18。"
+    },
+    {
+      "key": "doc-29",
+      "title": "绛雪观测站档案",
+      "filename": "doc-29.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "绛雪观测站的架设海拔为 2836 米。\n\n绛雪观测站安装了 40 块太阳能电池板。\n\n绛雪观测站的备件库存放 124 套绝缘工具。\n\n绛雪观测站使用 129 号专用中继信道回传监测数据。\n\n绛雪观测站的方案评审日期为 2027-02-01。"
+    },
+    {
+      "key": "doc-30",
+      "title": "苍梧观测站档案",
+      "filename": "doc-30.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "苍梧观测站的架设海拔为 2873 米。\n\n苍梧观测站安装了 41 块太阳能电池板。\n\n苍梧观测站的备件库存放 127 套绝缘工具。\n\n苍梧观测站使用 130 号专用中继信道回传监测数据。\n\n苍梧观测站的方案评审日期为 2027-02-15。"
+    },
+    {
+      "key": "doc-31",
+      "title": "素问观测站档案",
+      "filename": "doc-31.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "素问观测站的架设海拔为 2910 米。\n\n素问观测站安装了 42 块太阳能电池板。\n\n素问观测站的备件库存放 130 套绝缘工具。\n\n素问观测站使用 131 号专用中继信道回传监测数据。\n\n素问观测站的方案评审日期为 2027-03-01。"
+    },
+    {
+      "key": "doc-32",
+      "title": "灵枢观测站档案",
+      "filename": "doc-32.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "灵枢观测站的架设海拔为 2947 米。\n\n灵枢观测站安装了 43 块太阳能电池板。\n\n灵枢观测站的备件库存放 133 套绝缘工具。\n\n灵枢观测站使用 132 号专用中继信道回传监测数据。\n\n灵枢观测站的方案评审日期为 2027-03-15。"
+    },
+    {
+      "key": "doc-33",
+      "title": "玉笥观测站档案",
+      "filename": "doc-33.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "玉笥观测站的架设海拔为 2984 米。\n\n玉笥观测站安装了 44 块太阳能电池板。\n\n玉笥观测站的备件库存放 136 套绝缘工具。\n\n玉笥观测站使用 133 号专用中继信道回传监测数据。\n\n玉笥观测站的方案评审日期为 2027-03-29。"
+    },
+    {
+      "key": "doc-34",
+      "title": "石鼓观测站档案",
+      "filename": "doc-34.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "石鼓观测站的架设海拔为 3021 米。\n\n石鼓观测站安装了 45 块太阳能电池板。\n\n石鼓观测站的备件库存放 139 套绝缘工具。\n\n石鼓观测站使用 134 号专用中继信道回传监测数据。\n\n石鼓观测站的方案评审日期为 2027-04-12。"
+    },
+    {
+      "key": "doc-35",
+      "title": "铜驼观测站档案",
+      "filename": "doc-35.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "铜驼观测站的架设海拔为 3058 米。\n\n铜驼观测站安装了 46 块太阳能电池板。\n\n铜驼观测站的备件库存放 142 套绝缘工具。\n\n铜驼观测站使用 135 号专用中继信道回传监测数据。\n\n铜驼观测站的方案评审日期为 2027-04-26。"
+    },
+    {
+      "key": "doc-36",
+      "title": "金鳞观测站档案",
+      "filename": "doc-36.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "金鳞观测站的架设海拔为 3095 米。\n\n金鳞观测站安装了 47 块太阳能电池板。\n\n金鳞观测站的备件库存放 145 套绝缘工具。\n\n金鳞观测站使用 136 号专用中继信道回传监测数据。\n\n金鳞观测站的方案评审日期为 2027-05-10。"
+    },
+    {
+      "key": "doc-37",
+      "title": "银川观测站档案",
+      "filename": "doc-37.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "银川观测站的架设海拔为 3132 米。\n\n银川观测站安装了 48 块太阳能电池板。\n\n银川观测站的备件库存放 148 套绝缘工具。\n\n银川观测站使用 137 号专用中继信道回传监测数据。\n\n银川观测站的方案评审日期为 2027-05-24。"
+    },
+    {
+      "key": "doc-38",
+      "title": "铁桥观测站档案",
+      "filename": "doc-38.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "铁桥观测站的架设海拔为 3169 米。\n\n铁桥观测站安装了 49 块太阳能电池板。\n\n铁桥观测站的备件库存放 151 套绝缘工具。\n\n铁桥观测站使用 138 号专用中继信道回传监测数据。\n\n铁桥观测站的方案评审日期为 2027-06-07。"
+    },
+    {
+      "key": "doc-39",
+      "title": "沙洲观测站档案",
+      "filename": "doc-39.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "沙洲观测站的架设海拔为 3206 米。\n\n沙洲观测站安装了 50 块太阳能电池板。\n\n沙洲观测站的备件库存放 154 套绝缘工具。\n\n沙洲观测站使用 139 号专用中继信道回传监测数据。\n\n沙洲观测站的方案评审日期为 2027-06-21。"
+    },
+    {
+      "key": "doc-40",
+      "title": "松涛观测站档案",
+      "filename": "doc-40.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "松涛观测站的架设海拔为 3243 米。\n\n松涛观测站安装了 51 块太阳能电池板。\n\n松涛观测站的备件库存放 157 套绝缘工具。\n\n松涛观测站使用 140 号专用中继信道回传监测数据。\n\n松涛观测站的方案评审日期为 2027-07-05。"
+    },
+    {
+      "key": "doc-41",
+      "title": "枫泾观测站档案",
+      "filename": "doc-41.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "枫泾观测站的架设海拔为 3280 米。\n\n枫泾观测站安装了 52 块太阳能电池板。\n\n枫泾观测站的备件库存放 160 套绝缘工具。\n\n枫泾观测站使用 141 号专用中继信道回传监测数据。\n\n枫泾观测站的方案评审日期为 2027-07-19。"
+    },
+    {
+      "key": "doc-42",
+      "title": "兰溪观测站档案",
+      "filename": "doc-42.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "兰溪观测站的架设海拔为 3317 米。\n\n兰溪观测站安装了 53 块太阳能电池板。\n\n兰溪观测站的备件库存放 163 套绝缘工具。\n\n兰溪观测站使用 142 号专用中继信道回传监测数据。\n\n兰溪观测站的方案评审日期为 2027-08-02。"
+    },
+    {
+      "key": "doc-43",
+      "title": "梅岭观测站档案",
+      "filename": "doc-43.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "梅岭观测站的架设海拔为 3354 米。\n\n梅岭观测站安装了 54 块太阳能电池板。\n\n梅岭观测站的备件库存放 166 套绝缘工具。\n\n梅岭观测站使用 143 号专用中继信道回传监测数据。\n\n梅岭观测站的方案评审日期为 2027-08-16。"
+    },
+    {
+      "key": "doc-44",
+      "title": "竹坞观测站档案",
+      "filename": "doc-44.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "竹坞观测站的架设海拔为 3391 米。\n\n竹坞观测站安装了 55 块太阳能电池板。\n\n竹坞观测站的备件库存放 169 套绝缘工具。\n\n竹坞观测站使用 144 号专用中继信道回传监测数据。\n\n竹坞观测站的方案评审日期为 2027-08-30。"
+    },
+    {
+      "key": "doc-45",
+      "title": "茶岭观测站档案",
+      "filename": "doc-45.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "茶岭观测站的架设海拔为 3428 米。\n\n茶岭观测站安装了 56 块太阳能电池板。\n\n茶岭观测站的备件库存放 172 套绝缘工具。\n\n茶岭观测站使用 145 号专用中继信道回传监测数据。\n\n茶岭观测站的方案评审日期为 2027-09-13。"
+    },
+    {
+      "key": "doc-46",
+      "title": "桑洲观测站档案",
+      "filename": "doc-46.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "桑洲观测站的架设海拔为 3465 米。\n\n桑洲观测站安装了 57 块太阳能电池板。\n\n桑洲观测站的备件库存放 175 套绝缘工具。\n\n桑洲观测站使用 146 号专用中继信道回传监测数据。\n\n桑洲观测站的方案评审日期为 2027-09-27。"
+    },
+    {
+      "key": "doc-47",
+      "title": "芦荡观测站档案",
+      "filename": "doc-47.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "芦荡观测站的架设海拔为 3502 米。\n\n芦荡观测站安装了 58 块太阳能电池板。\n\n芦荡观测站的备件库存放 178 套绝缘工具。\n\n芦荡观测站使用 147 号专用中继信道回传监测数据。\n\n芦荡观测站的方案评审日期为 2027-10-11。"
+    },
+    {
+      "key": "doc-48",
+      "title": "荷风观测站档案",
+      "filename": "doc-48.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "荷风观测站的架设海拔为 3539 米。\n\n荷风观测站安装了 59 块太阳能电池板。\n\n荷风观测站的备件库存放 181 套绝缘工具。\n\n荷风观测站使用 148 号专用中继信道回传监测数据。\n\n荷风观测站的方案评审日期为 2027-10-25。"
+    },
+    {
+      "key": "doc-49",
+      "title": "菊台观测站档案",
+      "filename": "doc-49.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "菊台观测站的架设海拔为 3576 米。\n\n菊台观测站安装了 60 块太阳能电池板。\n\n菊台观测站的备件库存放 184 套绝缘工具。\n\n菊台观测站使用 149 号专用中继信道回传监测数据。\n\n菊台观测站的方案评审日期为 2027-11-08。"
+    },
+    {
+      "key": "doc-50",
+      "title": "桂湖观测站档案",
+      "filename": "doc-50.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "桂湖观测站的架设海拔为 3613 米。\n\n桂湖观测站安装了 61 块太阳能电池板。\n\n桂湖观测站的备件库存放 187 套绝缘工具。\n\n桂湖观测站使用 150 号专用中继信道回传监测数据。\n\n桂湖观测站的方案评审日期为 2027-11-22。"
+    },
+    {
+      "key": "doc-51",
+      "title": "柳堤观测站档案",
+      "filename": "doc-51.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "柳堤观测站的架设海拔为 3650 米。\n\n柳堤观测站安装了 62 块太阳能电池板。\n\n柳堤观测站的备件库存放 190 套绝缘工具。\n\n柳堤观测站使用 151 号专用中继信道回传监测数据。\n\n柳堤观测站的方案评审日期为 2027-12-06。"
+    },
+    {
+      "key": "doc-52",
+      "title": "桃坞观测站档案",
+      "filename": "doc-52.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "桃坞观测站的架设海拔为 3687 米。\n\n桃坞观测站安装了 63 块太阳能电池板。\n\n桃坞观测站的备件库存放 193 套绝缘工具。\n\n桃坞观测站使用 152 号专用中继信道回传监测数据。\n\n桃坞观测站的方案评审日期为 2027-12-20。"
+    },
+    {
+      "key": "doc-53",
+      "title": "杏坛观测站档案",
+      "filename": "doc-53.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "杏坛观测站的架设海拔为 3724 米。\n\n杏坛观测站安装了 64 块太阳能电池板。\n\n杏坛观测站的备件库存放 196 套绝缘工具。\n\n杏坛观测站使用 153 号专用中继信道回传监测数据。\n\n杏坛观测站的方案评审日期为 2028-01-03。"
+    },
+    {
+      "key": "doc-54",
+      "title": "梨园观测站档案",
+      "filename": "doc-54.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "梨园观测站的架设海拔为 3761 米。\n\n梨园观测站安装了 65 块太阳能电池板。\n\n梨园观测站的备件库存放 199 套绝缘工具。\n\n梨园观测站使用 154 号专用中继信道回传监测数据。\n\n梨园观测站的方案评审日期为 2028-01-17。"
+    },
+    {
+      "key": "doc-55",
+      "title": "枣林观测站档案",
+      "filename": "doc-55.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "枣林观测站的架设海拔为 3798 米。\n\n枣林观测站安装了 66 块太阳能电池板。\n\n枣林观测站的备件库存放 202 套绝缘工具。\n\n枣林观测站使用 155 号专用中继信道回传监测数据。\n\n枣林观测站的方案评审日期为 2028-01-31。"
+    },
+    {
+      "key": "doc-56",
+      "title": "柿坪观测站档案",
+      "filename": "doc-56.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "柿坪观测站的架设海拔为 3835 米。\n\n柿坪观测站安装了 67 块太阳能电池板。\n\n柿坪观测站的备件库存放 205 套绝缘工具。\n\n柿坪观测站使用 156 号专用中继信道回传监测数据。\n\n柿坪观测站的方案评审日期为 2028-02-14。"
+    },
+    {
+      "key": "doc-57",
+      "title": "椒坡观测站档案",
+      "filename": "doc-57.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "椒坡观测站的架设海拔为 3872 米。\n\n椒坡观测站安装了 68 块太阳能电池板。\n\n椒坡观测站的备件库存放 208 套绝缘工具。\n\n椒坡观测站使用 157 号专用中继信道回传监测数据。\n\n椒坡观测站的方案评审日期为 2028-02-28。"
+    },
+    {
+      "key": "doc-58",
+      "title": "栗湾观测站档案",
+      "filename": "doc-58.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "栗湾观测站的架设海拔为 3909 米。\n\n栗湾观测站安装了 69 块太阳能电池板。\n\n栗湾观测站的备件库存放 211 套绝缘工具。\n\n栗湾观测站使用 158 号专用中继信道回传监测数据。\n\n栗湾观测站的方案评审日期为 2028-03-13。"
+    },
+    {
+      "key": "doc-59",
+      "title": "桐庐观测站档案",
+      "filename": "doc-59.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "桐庐观测站的架设海拔为 3946 米。\n\n桐庐观测站安装了 70 块太阳能电池板。\n\n桐庐观测站的备件库存放 214 套绝缘工具。\n\n桐庐观测站使用 159 号专用中继信道回传监测数据。\n\n桐庐观测站的方案评审日期为 2028-03-27。"
+    },
+    {
+      "key": "doc-60",
+      "title": "梓里观测站档案",
+      "filename": "doc-60.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "梓里观测站的架设海拔为 3983 米。\n\n梓里观测站安装了 71 块太阳能电池板。\n\n梓里观测站的备件库存放 217 套绝缘工具。\n\n梓里观测站使用 160 号专用中继信道回传监测数据。\n\n梓里观测站的方案评审日期为 2028-04-10。"
+    },
+    {
+      "key": "doc-61",
+      "title": "潮汐观测站补充档案 061",
+      "filename": "doc-61.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 061 的年度维护记录显示：校准周期为 61 天，备件编号 BP-061，巡检负责人为站点值守组第 6 组，验收日期为 2025-01-01。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-62",
+      "title": "草甸气象站补充档案 062",
+      "filename": "doc-62.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 062 的年度维护记录显示：校准周期为 62 天，备件编号 BP-062，巡检负责人为站点值守组第 7 组，验收日期为 2025-02-02。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-63",
+      "title": "峡谷水文站补充档案 063",
+      "filename": "doc-63.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 063 的年度维护记录显示：校准周期为 63 天，备件编号 BP-063，巡检负责人为站点值守组第 1 组，验收日期为 2025-03-03。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-64",
+      "title": "海岬灯塔站补充档案 064",
+      "filename": "doc-64.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 064 的年度维护记录显示：校准周期为 64 天，备件编号 BP-064，巡检负责人为站点值守组第 2 组，验收日期为 2025-04-04。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-65",
+      "title": "潮汐观测站补充档案 065",
+      "filename": "doc-65.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 065 的年度维护记录显示：校准周期为 65 天，备件编号 BP-065，巡检负责人为站点值守组第 3 组，验收日期为 2025-05-05。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-66",
+      "title": "草甸气象站补充档案 066",
+      "filename": "doc-66.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 066 的年度维护记录显示：校准周期为 66 天，备件编号 BP-066，巡检负责人为站点值守组第 4 组，验收日期为 2025-06-06。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-67",
+      "title": "峡谷水文站补充档案 067",
+      "filename": "doc-67.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 067 的年度维护记录显示：校准周期为 67 天，备件编号 BP-067，巡检负责人为站点值守组第 5 组，验收日期为 2025-07-07。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-68",
+      "title": "海岬灯塔站补充档案 068",
+      "filename": "doc-68.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 068 的年度维护记录显示：校准周期为 68 天，备件编号 BP-068，巡检负责人为站点值守组第 6 组，验收日期为 2025-08-08。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-69",
+      "title": "潮汐观测站补充档案 069",
+      "filename": "doc-69.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 069 的年度维护记录显示：校准周期为 69 天，备件编号 BP-069，巡检负责人为站点值守组第 7 组，验收日期为 2025-09-09。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-70",
+      "title": "草甸气象站补充档案 070",
+      "filename": "doc-70.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 070 的年度维护记录显示：校准周期为 70 天，备件编号 BP-070，巡检负责人为站点值守组第 1 组，验收日期为 2025-10-10。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-71",
+      "title": "峡谷水文站补充档案 071",
+      "filename": "doc-71.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 071 的年度维护记录显示：校准周期为 71 天，备件编号 BP-071，巡检负责人为站点值守组第 2 组，验收日期为 2025-11-11。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-72",
+      "title": "海岬灯塔站补充档案 072",
+      "filename": "doc-72.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 072 的年度维护记录显示：校准周期为 72 天，备件编号 BP-072，巡检负责人为站点值守组第 3 组，验收日期为 2025-12-12。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-73",
+      "title": "潮汐观测站补充档案 073",
+      "filename": "doc-73.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 073 的年度维护记录显示：校准周期为 73 天，备件编号 BP-073，巡检负责人为站点值守组第 4 组，验收日期为 2025-01-13。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-74",
+      "title": "草甸气象站补充档案 074",
+      "filename": "doc-74.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 074 的年度维护记录显示：校准周期为 74 天，备件编号 BP-074，巡检负责人为站点值守组第 5 组，验收日期为 2025-02-14。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-75",
+      "title": "峡谷水文站补充档案 075",
+      "filename": "doc-75.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 075 的年度维护记录显示：校准周期为 75 天，备件编号 BP-075，巡检负责人为站点值守组第 6 组，验收日期为 2025-03-15。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-76",
+      "title": "海岬灯塔站补充档案 076",
+      "filename": "doc-76.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 076 的年度维护记录显示：校准周期为 76 天，备件编号 BP-076，巡检负责人为站点值守组第 7 组，验收日期为 2025-04-16。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-77",
+      "title": "潮汐观测站补充档案 077",
+      "filename": "doc-77.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 077 的年度维护记录显示：校准周期为 77 天，备件编号 BP-077，巡检负责人为站点值守组第 1 组，验收日期为 2025-05-17。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-78",
+      "title": "草甸气象站补充档案 078",
+      "filename": "doc-78.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 078 的年度维护记录显示：校准周期为 78 天，备件编号 BP-078，巡检负责人为站点值守组第 2 组，验收日期为 2025-06-18。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-79",
+      "title": "峡谷水文站补充档案 079",
+      "filename": "doc-79.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 079 的年度维护记录显示：校准周期为 79 天，备件编号 BP-079，巡检负责人为站点值守组第 3 组，验收日期为 2025-07-19。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-80",
+      "title": "海岬灯塔站补充档案 080",
+      "filename": "doc-80.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 080 的年度维护记录显示：校准周期为 80 天，备件编号 BP-080，巡检负责人为站点值守组第 4 组，验收日期为 2025-08-20。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-81",
+      "title": "潮汐观测站补充档案 081",
+      "filename": "doc-81.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 081 的年度维护记录显示：校准周期为 81 天，备件编号 BP-081，巡检负责人为站点值守组第 5 组，验收日期为 2025-09-21。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-82",
+      "title": "草甸气象站补充档案 082",
+      "filename": "doc-82.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 082 的年度维护记录显示：校准周期为 82 天，备件编号 BP-082，巡检负责人为站点值守组第 6 组，验收日期为 2025-10-22。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-83",
+      "title": "峡谷水文站补充档案 083",
+      "filename": "doc-83.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 083 的年度维护记录显示：校准周期为 83 天，备件编号 BP-083，巡检负责人为站点值守组第 7 组，验收日期为 2025-11-23。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-84",
+      "title": "海岬灯塔站补充档案 084",
+      "filename": "doc-84.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 084 的年度维护记录显示：校准周期为 84 天，备件编号 BP-084，巡检负责人为站点值守组第 1 组，验收日期为 2025-12-24。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-85",
+      "title": "潮汐观测站补充档案 085",
+      "filename": "doc-85.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 085 的年度维护记录显示：校准周期为 85 天，备件编号 BP-085，巡检负责人为站点值守组第 2 组，验收日期为 2025-01-25。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-86",
+      "title": "草甸气象站补充档案 086",
+      "filename": "doc-86.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 086 的年度维护记录显示：校准周期为 86 天，备件编号 BP-086，巡检负责人为站点值守组第 3 组，验收日期为 2025-02-26。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-87",
+      "title": "峡谷水文站补充档案 087",
+      "filename": "doc-87.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 087 的年度维护记录显示：校准周期为 87 天，备件编号 BP-087，巡检负责人为站点值守组第 4 组，验收日期为 2025-03-27。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-88",
+      "title": "海岬灯塔站补充档案 088",
+      "filename": "doc-88.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 088 的年度维护记录显示：校准周期为 88 天，备件编号 BP-088，巡检负责人为站点值守组第 5 组，验收日期为 2025-04-01。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-89",
+      "title": "潮汐观测站补充档案 089",
+      "filename": "doc-89.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 089 的年度维护记录显示：校准周期为 89 天，备件编号 BP-089，巡检负责人为站点值守组第 6 组，验收日期为 2025-05-02。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-90",
+      "title": "草甸气象站补充档案 090",
+      "filename": "doc-90.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 090 的年度维护记录显示：校准周期为 90 天，备件编号 BP-090，巡检负责人为站点值守组第 7 组，验收日期为 2025-06-03。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-91",
+      "title": "峡谷水文站补充档案 091",
+      "filename": "doc-91.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 091 的年度维护记录显示：校准周期为 91 天，备件编号 BP-091，巡检负责人为站点值守组第 1 组，验收日期为 2025-07-04。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-92",
+      "title": "海岬灯塔站补充档案 092",
+      "filename": "doc-92.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 092 的年度维护记录显示：校准周期为 92 天，备件编号 BP-092，巡检负责人为站点值守组第 2 组，验收日期为 2025-08-05。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-93",
+      "title": "潮汐观测站补充档案 093",
+      "filename": "doc-93.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 093 的年度维护记录显示：校准周期为 93 天，备件编号 BP-093，巡检负责人为站点值守组第 3 组，验收日期为 2025-09-06。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-94",
+      "title": "草甸气象站补充档案 094",
+      "filename": "doc-94.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 094 的年度维护记录显示：校准周期为 94 天，备件编号 BP-094，巡检负责人为站点值守组第 4 组，验收日期为 2025-10-07。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-95",
+      "title": "峡谷水文站补充档案 095",
+      "filename": "doc-95.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 095 的年度维护记录显示：校准周期为 95 天，备件编号 BP-095，巡检负责人为站点值守组第 5 组，验收日期为 2025-11-08。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-96",
+      "title": "海岬灯塔站补充档案 096",
+      "filename": "doc-96.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 096 的年度维护记录显示：校准周期为 96 天，备件编号 BP-096，巡检负责人为站点值守组第 6 组，验收日期为 2025-12-09。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-97",
+      "title": "潮汐观测站补充档案 097",
+      "filename": "doc-97.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "潮汐观测站编号 097 的年度维护记录显示：校准周期为 97 天，备件编号 BP-097，巡检负责人为站点值守组第 7 组，验收日期为 2025-01-10。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-98",
+      "title": "草甸气象站补充档案 098",
+      "filename": "doc-98.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "草甸气象站编号 098 的年度维护记录显示：校准周期为 98 天，备件编号 BP-098，巡检负责人为站点值守组第 1 组，验收日期为 2025-02-11。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-99",
+      "title": "峡谷水文站补充档案 099",
+      "filename": "doc-99.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "峡谷水文站编号 099 的年度维护记录显示：校准周期为 99 天，备件编号 BP-099，巡检负责人为站点值守组第 2 组，验收日期为 2025-03-12。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    },
+    {
+      "key": "doc-100",
+      "title": "海岬灯塔站补充档案 100",
+      "filename": "doc-100.md",
+      "media_type": "text/markdown",
+      "data_class": "L1",
+      "text": "海岬灯塔站编号 100 的年度维护记录显示：校准周期为 100 天，备件编号 BP-100，巡检负责人为站点值守组第 3 组，验收日期为 2025-04-13。\n\n该站点的档案仅用于干扰检索与容量验证，不构成任何标准问题的证据来源。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "exact-001",
+      "category": "exact",
+      "query": "松岭观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "exact-002",
+      "category": "exact",
+      "query": "鹿鸣观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "exact-003",
+      "category": "exact",
+      "query": "青禾观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "exact-004",
+      "category": "exact",
+      "query": "赤岩观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "exact-005",
+      "category": "exact",
+      "query": "白榆观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "exact-006",
+      "category": "exact",
+      "query": "沧澜观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "exact-007",
+      "category": "exact",
+      "query": "云岫观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-07"
+      ]
+    },
+    {
+      "id": "exact-008",
+      "category": "exact",
+      "query": "墨池观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-08"
+      ]
+    },
+    {
+      "id": "exact-009",
+      "category": "exact",
+      "query": "丹霞观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-09"
+      ]
+    },
+    {
+      "id": "exact-010",
+      "category": "exact",
+      "query": "星槎观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-10"
+      ]
+    },
+    {
+      "id": "exact-011",
+      "category": "exact",
+      "query": "玉衡观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-11"
+      ]
+    },
+    {
+      "id": "exact-012",
+      "category": "exact",
+      "query": "灵渠观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-12"
+      ]
+    },
+    {
+      "id": "exact-013",
+      "category": "exact",
+      "query": "雁回观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-13"
+      ]
+    },
+    {
+      "id": "exact-014",
+      "category": "exact",
+      "query": "竹溪观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-14"
+      ]
+    },
+    {
+      "id": "exact-015",
+      "category": "exact",
+      "query": "兰汀观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-15"
+      ]
+    },
+    {
+      "id": "exact-016",
+      "category": "exact",
+      "query": "鹤鸣观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-16"
+      ]
+    },
+    {
+      "id": "exact-017",
+      "category": "exact",
+      "query": "梅坞观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-17"
+      ]
+    },
+    {
+      "id": "exact-018",
+      "category": "exact",
+      "query": "桃津观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-18"
+      ]
+    },
+    {
+      "id": "exact-019",
+      "category": "exact",
+      "query": "枫桥观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-19"
+      ]
+    },
+    {
+      "id": "exact-020",
+      "category": "exact",
+      "query": "柳湾观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-20"
+      ]
+    },
+    {
+      "id": "exact-021",
+      "category": "exact",
+      "query": "桂坪观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-21"
+      ]
+    },
+    {
+      "id": "exact-022",
+      "category": "exact",
+      "query": "荷塘观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-22"
+      ]
+    },
+    {
+      "id": "exact-023",
+      "category": "exact",
+      "query": "菊坡观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-23"
+      ]
+    },
+    {
+      "id": "exact-024",
+      "category": "exact",
+      "query": "苇岸观测站的架设海拔是多少米",
+      "gold_documents": [
+        "doc-24"
+      ]
+    },
+    {
+      "id": "exact-025",
+      "category": "exact",
+      "query": "松岭观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "exact-026",
+      "category": "exact",
+      "query": "鹿鸣观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "exact-027",
+      "category": "exact",
+      "query": "青禾观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "exact-028",
+      "category": "exact",
+      "query": "赤岩观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "exact-029",
+      "category": "exact",
+      "query": "白榆观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "exact-030",
+      "category": "exact",
+      "query": "沧澜观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "exact-031",
+      "category": "exact",
+      "query": "云岫观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-07"
+      ]
+    },
+    {
+      "id": "exact-032",
+      "category": "exact",
+      "query": "墨池观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-08"
+      ]
+    },
+    {
+      "id": "exact-033",
+      "category": "exact",
+      "query": "丹霞观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-09"
+      ]
+    },
+    {
+      "id": "exact-034",
+      "category": "exact",
+      "query": "星槎观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-10"
+      ]
+    },
+    {
+      "id": "exact-035",
+      "category": "exact",
+      "query": "玉衡观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-11"
+      ]
+    },
+    {
+      "id": "exact-036",
+      "category": "exact",
+      "query": "灵渠观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-12"
+      ]
+    },
+    {
+      "id": "exact-037",
+      "category": "exact",
+      "query": "雁回观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-13"
+      ]
+    },
+    {
+      "id": "exact-038",
+      "category": "exact",
+      "query": "竹溪观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-14"
+      ]
+    },
+    {
+      "id": "exact-039",
+      "category": "exact",
+      "query": "兰汀观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-15"
+      ]
+    },
+    {
+      "id": "exact-040",
+      "category": "exact",
+      "query": "鹤鸣观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-16"
+      ]
+    },
+    {
+      "id": "exact-041",
+      "category": "exact",
+      "query": "梅坞观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-17"
+      ]
+    },
+    {
+      "id": "exact-042",
+      "category": "exact",
+      "query": "桃津观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-18"
+      ]
+    },
+    {
+      "id": "exact-043",
+      "category": "exact",
+      "query": "枫桥观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-19"
+      ]
+    },
+    {
+      "id": "exact-044",
+      "category": "exact",
+      "query": "柳湾观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-20"
+      ]
+    },
+    {
+      "id": "exact-045",
+      "category": "exact",
+      "query": "桂坪观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-21"
+      ]
+    },
+    {
+      "id": "exact-046",
+      "category": "exact",
+      "query": "荷塘观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-22"
+      ]
+    },
+    {
+      "id": "exact-047",
+      "category": "exact",
+      "query": "菊坡观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-23"
+      ]
+    },
+    {
+      "id": "exact-048",
+      "category": "exact",
+      "query": "苇岸观测站安装了多少块太阳能电池板",
+      "gold_documents": [
+        "doc-24"
+      ]
+    },
+    {
+      "id": "exact-049",
+      "category": "exact",
+      "query": "松岭观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "exact-050",
+      "category": "exact",
+      "query": "鹿鸣观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "exact-051",
+      "category": "exact",
+      "query": "青禾观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "exact-052",
+      "category": "exact",
+      "query": "赤岩观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "exact-053",
+      "category": "exact",
+      "query": "白榆观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "exact-054",
+      "category": "exact",
+      "query": "沧澜观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "exact-055",
+      "category": "exact",
+      "query": "云岫观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-07"
+      ]
+    },
+    {
+      "id": "exact-056",
+      "category": "exact",
+      "query": "墨池观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-08"
+      ]
+    },
+    {
+      "id": "exact-057",
+      "category": "exact",
+      "query": "丹霞观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-09"
+      ]
+    },
+    {
+      "id": "exact-058",
+      "category": "exact",
+      "query": "星槎观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-10"
+      ]
+    },
+    {
+      "id": "exact-059",
+      "category": "exact",
+      "query": "玉衡观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-11"
+      ]
+    },
+    {
+      "id": "exact-060",
+      "category": "exact",
+      "query": "灵渠观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-12"
+      ]
+    },
+    {
+      "id": "exact-061",
+      "category": "exact",
+      "query": "雁回观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-13"
+      ]
+    },
+    {
+      "id": "exact-062",
+      "category": "exact",
+      "query": "竹溪观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-14"
+      ]
+    },
+    {
+      "id": "exact-063",
+      "category": "exact",
+      "query": "兰汀观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-15"
+      ]
+    },
+    {
+      "id": "exact-064",
+      "category": "exact",
+      "query": "鹤鸣观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-16"
+      ]
+    },
+    {
+      "id": "exact-065",
+      "category": "exact",
+      "query": "梅坞观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-17"
+      ]
+    },
+    {
+      "id": "exact-066",
+      "category": "exact",
+      "query": "桃津观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-18"
+      ]
+    },
+    {
+      "id": "exact-067",
+      "category": "exact",
+      "query": "枫桥观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-19"
+      ]
+    },
+    {
+      "id": "exact-068",
+      "category": "exact",
+      "query": "柳湾观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-20"
+      ]
+    },
+    {
+      "id": "exact-069",
+      "category": "exact",
+      "query": "桂坪观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-21"
+      ]
+    },
+    {
+      "id": "exact-070",
+      "category": "exact",
+      "query": "荷塘观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-22"
+      ]
+    },
+    {
+      "id": "exact-071",
+      "category": "exact",
+      "query": "菊坡观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-23"
+      ]
+    },
+    {
+      "id": "exact-072",
+      "category": "exact",
+      "query": "苇岸观测站的备件库存放多少套绝缘工具",
+      "gold_documents": [
+        "doc-24"
+      ]
+    },
+    {
+      "id": "exact-073",
+      "category": "exact",
+      "query": "松岭观测站使用几号专用中继信道回传监测数据",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "exact-074",
+      "category": "exact",
+      "query": "鹿鸣观测站使用几号专用中继信道回传监测数据",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "exact-075",
+      "category": "exact",
+      "query": "青禾观测站使用几号专用中继信道回传监测数据",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "exact-076",
+      "category": "exact",
+      "query": "赤岩观测站使用几号专用中继信道回传监测数据",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "exact-077",
+      "category": "exact",
+      "query": "白榆观测站使用几号专用中继信道回传监测数据",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "exact-078",
+      "category": "exact",
+      "query": "沧澜观测站使用几号专用中继信道回传监测数据",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "exact-079",
+      "category": "exact",
+      "query": "云岫观测站使用几号专用中继信道回传监测数据",
+      "gold_documents": [
+        "doc-07"
+      ]
+    },
+    {
+      "id": "exact-080",
+      "category": "exact",
+      "query": "墨池观测站使用几号专用中继信道回传监测数据",
+      "gold_documents": [
+        "doc-08"
+      ]
+    },
+    {
+      "id": "semantic-001",
+      "category": "semantic",
+      "query": "请问松岭观测站建在多高的位置",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "semantic-002",
+      "category": "semantic",
+      "query": "请问鹿鸣观测站建在多高的位置",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "semantic-003",
+      "category": "semantic",
+      "query": "请问青禾观测站建在多高的位置",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "semantic-004",
+      "category": "semantic",
+      "query": "请问赤岩观测站建在多高的位置",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "semantic-005",
+      "category": "semantic",
+      "query": "请问白榆观测站建在多高的位置",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "semantic-006",
+      "category": "semantic",
+      "query": "请问沧澜观测站建在多高的位置",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "semantic-007",
+      "category": "semantic",
+      "query": "请问云岫观测站建在多高的位置",
+      "gold_documents": [
+        "doc-07"
+      ]
+    },
+    {
+      "id": "semantic-008",
+      "category": "semantic",
+      "query": "请问墨池观测站建在多高的位置",
+      "gold_documents": [
+        "doc-08"
+      ]
+    },
+    {
+      "id": "semantic-009",
+      "category": "semantic",
+      "query": "请问丹霞观测站建在多高的位置",
+      "gold_documents": [
+        "doc-09"
+      ]
+    },
+    {
+      "id": "semantic-010",
+      "category": "semantic",
+      "query": "请问星槎观测站建在多高的位置",
+      "gold_documents": [
+        "doc-10"
+      ]
+    },
+    {
+      "id": "semantic-011",
+      "category": "semantic",
+      "query": "请问玉衡观测站建在多高的位置",
+      "gold_documents": [
+        "doc-11"
+      ]
+    },
+    {
+      "id": "semantic-012",
+      "category": "semantic",
+      "query": "请问灵渠观测站建在多高的位置",
+      "gold_documents": [
+        "doc-12"
+      ]
+    },
+    {
+      "id": "semantic-013",
+      "category": "semantic",
+      "query": "请问雁回观测站建在多高的位置",
+      "gold_documents": [
+        "doc-13"
+      ]
+    },
+    {
+      "id": "semantic-014",
+      "category": "semantic",
+      "query": "请问竹溪观测站建在多高的位置",
+      "gold_documents": [
+        "doc-14"
+      ]
+    },
+    {
+      "id": "semantic-015",
+      "category": "semantic",
+      "query": "请问兰汀观测站建在多高的位置",
+      "gold_documents": [
+        "doc-15"
+      ]
+    },
+    {
+      "id": "semantic-016",
+      "category": "semantic",
+      "query": "请问鹤鸣观测站建在多高的位置",
+      "gold_documents": [
+        "doc-16"
+      ]
+    },
+    {
+      "id": "semantic-017",
+      "category": "semantic",
+      "query": "请问梅坞观测站建在多高的位置",
+      "gold_documents": [
+        "doc-17"
+      ]
+    },
+    {
+      "id": "semantic-018",
+      "category": "semantic",
+      "query": "请问桃津观测站建在多高的位置",
+      "gold_documents": [
+        "doc-18"
+      ]
+    },
+    {
+      "id": "semantic-019",
+      "category": "semantic",
+      "query": "请问枫桥观测站建在多高的位置",
+      "gold_documents": [
+        "doc-19"
+      ]
+    },
+    {
+      "id": "semantic-020",
+      "category": "semantic",
+      "query": "请问柳湾观测站建在多高的位置",
+      "gold_documents": [
+        "doc-20"
+      ]
+    },
+    {
+      "id": "semantic-021",
+      "category": "semantic",
+      "query": "请问桂坪观测站建在多高的位置",
+      "gold_documents": [
+        "doc-21"
+      ]
+    },
+    {
+      "id": "semantic-022",
+      "category": "semantic",
+      "query": "请问荷塘观测站建在多高的位置",
+      "gold_documents": [
+        "doc-22"
+      ]
+    },
+    {
+      "id": "semantic-023",
+      "category": "semantic",
+      "query": "请问菊坡观测站建在多高的位置",
+      "gold_documents": [
+        "doc-23"
+      ]
+    },
+    {
+      "id": "semantic-024",
+      "category": "semantic",
+      "query": "请问苇岸观测站建在多高的位置",
+      "gold_documents": [
+        "doc-24"
+      ]
+    },
+    {
+      "id": "semantic-025",
+      "category": "semantic",
+      "query": "松岭观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "semantic-026",
+      "category": "semantic",
+      "query": "鹿鸣观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "semantic-027",
+      "category": "semantic",
+      "query": "青禾观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "semantic-028",
+      "category": "semantic",
+      "query": "赤岩观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "semantic-029",
+      "category": "semantic",
+      "query": "白榆观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "semantic-030",
+      "category": "semantic",
+      "query": "沧澜观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "semantic-031",
+      "category": "semantic",
+      "query": "云岫观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-07"
+      ]
+    },
+    {
+      "id": "semantic-032",
+      "category": "semantic",
+      "query": "墨池观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-08"
+      ]
+    },
+    {
+      "id": "semantic-033",
+      "category": "semantic",
+      "query": "丹霞观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-09"
+      ]
+    },
+    {
+      "id": "semantic-034",
+      "category": "semantic",
+      "query": "星槎观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-10"
+      ]
+    },
+    {
+      "id": "semantic-035",
+      "category": "semantic",
+      "query": "玉衡观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-11"
+      ]
+    },
+    {
+      "id": "semantic-036",
+      "category": "semantic",
+      "query": "灵渠观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-12"
+      ]
+    },
+    {
+      "id": "semantic-037",
+      "category": "semantic",
+      "query": "雁回观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-13"
+      ]
+    },
+    {
+      "id": "semantic-038",
+      "category": "semantic",
+      "query": "竹溪观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-14"
+      ]
+    },
+    {
+      "id": "semantic-039",
+      "category": "semantic",
+      "query": "兰汀观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-15"
+      ]
+    },
+    {
+      "id": "semantic-040",
+      "category": "semantic",
+      "query": "鹤鸣观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-16"
+      ]
+    },
+    {
+      "id": "semantic-041",
+      "category": "semantic",
+      "query": "梅坞观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-17"
+      ]
+    },
+    {
+      "id": "semantic-042",
+      "category": "semantic",
+      "query": "桃津观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-18"
+      ]
+    },
+    {
+      "id": "semantic-043",
+      "category": "semantic",
+      "query": "枫桥观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-19"
+      ]
+    },
+    {
+      "id": "semantic-044",
+      "category": "semantic",
+      "query": "柳湾观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-20"
+      ]
+    },
+    {
+      "id": "semantic-045",
+      "category": "semantic",
+      "query": "桂坪观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-21"
+      ]
+    },
+    {
+      "id": "semantic-046",
+      "category": "semantic",
+      "query": "荷塘观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-22"
+      ]
+    },
+    {
+      "id": "semantic-047",
+      "category": "semantic",
+      "query": "菊坡观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-23"
+      ]
+    },
+    {
+      "id": "semantic-048",
+      "category": "semantic",
+      "query": "苇岸观测站的太阳能供电规模有多大",
+      "gold_documents": [
+        "doc-24"
+      ]
+    },
+    {
+      "id": "semantic-049",
+      "category": "semantic",
+      "query": "松岭观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "semantic-050",
+      "category": "semantic",
+      "query": "鹿鸣观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "semantic-051",
+      "category": "semantic",
+      "query": "青禾观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "semantic-052",
+      "category": "semantic",
+      "query": "赤岩观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "semantic-053",
+      "category": "semantic",
+      "query": "白榆观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "semantic-054",
+      "category": "semantic",
+      "query": "沧澜观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "semantic-055",
+      "category": "semantic",
+      "query": "云岫观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-07"
+      ]
+    },
+    {
+      "id": "semantic-056",
+      "category": "semantic",
+      "query": "墨池观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-08"
+      ]
+    },
+    {
+      "id": "semantic-057",
+      "category": "semantic",
+      "query": "丹霞观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-09"
+      ]
+    },
+    {
+      "id": "semantic-058",
+      "category": "semantic",
+      "query": "星槎观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-10"
+      ]
+    },
+    {
+      "id": "semantic-059",
+      "category": "semantic",
+      "query": "玉衡观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-11"
+      ]
+    },
+    {
+      "id": "semantic-060",
+      "category": "semantic",
+      "query": "灵渠观测站储备了多少应急检修器材",
+      "gold_documents": [
+        "doc-12"
+      ]
+    },
+    {
+      "id": "multihop-001",
+      "category": "multihop",
+      "query": "比较松岭观测站的架设海拔和鹿鸣观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-01",
+        "doc-02"
+      ]
+    },
+    {
+      "id": "multihop-002",
+      "category": "multihop",
+      "query": "比较鹿鸣观测站的太阳能电池板数量和青禾观测站的备件库存数量",
+      "gold_documents": [
+        "doc-02",
+        "doc-03"
+      ]
+    },
+    {
+      "id": "multihop-003",
+      "category": "multihop",
+      "query": "比较青禾观测站的备件库存数量和赤岩观测站的回传信道编号",
+      "gold_documents": [
+        "doc-03",
+        "doc-04"
+      ]
+    },
+    {
+      "id": "multihop-004",
+      "category": "multihop",
+      "query": "比较赤岩观测站的回传信道编号和白榆观测站的架设海拔",
+      "gold_documents": [
+        "doc-04",
+        "doc-05"
+      ]
+    },
+    {
+      "id": "multihop-005",
+      "category": "multihop",
+      "query": "比较白榆观测站的架设海拔和沧澜观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-05",
+        "doc-06"
+      ]
+    },
+    {
+      "id": "multihop-006",
+      "category": "multihop",
+      "query": "比较沧澜观测站的太阳能电池板数量和云岫观测站的备件库存数量",
+      "gold_documents": [
+        "doc-06",
+        "doc-07"
+      ]
+    },
+    {
+      "id": "multihop-007",
+      "category": "multihop",
+      "query": "比较云岫观测站的备件库存数量和墨池观测站的回传信道编号",
+      "gold_documents": [
+        "doc-07",
+        "doc-08"
+      ]
+    },
+    {
+      "id": "multihop-008",
+      "category": "multihop",
+      "query": "比较墨池观测站的回传信道编号和丹霞观测站的架设海拔",
+      "gold_documents": [
+        "doc-08",
+        "doc-09"
+      ]
+    },
+    {
+      "id": "multihop-009",
+      "category": "multihop",
+      "query": "比较丹霞观测站的架设海拔和星槎观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-09",
+        "doc-10"
+      ]
+    },
+    {
+      "id": "multihop-010",
+      "category": "multihop",
+      "query": "比较星槎观测站的太阳能电池板数量和玉衡观测站的备件库存数量",
+      "gold_documents": [
+        "doc-10",
+        "doc-11"
+      ]
+    },
+    {
+      "id": "multihop-011",
+      "category": "multihop",
+      "query": "比较玉衡观测站的备件库存数量和灵渠观测站的回传信道编号",
+      "gold_documents": [
+        "doc-11",
+        "doc-12"
+      ]
+    },
+    {
+      "id": "multihop-012",
+      "category": "multihop",
+      "query": "比较灵渠观测站的回传信道编号和雁回观测站的架设海拔",
+      "gold_documents": [
+        "doc-12",
+        "doc-13"
+      ]
+    },
+    {
+      "id": "multihop-013",
+      "category": "multihop",
+      "query": "比较雁回观测站的架设海拔和竹溪观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-13",
+        "doc-14"
+      ]
+    },
+    {
+      "id": "multihop-014",
+      "category": "multihop",
+      "query": "比较竹溪观测站的太阳能电池板数量和兰汀观测站的备件库存数量",
+      "gold_documents": [
+        "doc-14",
+        "doc-15"
+      ]
+    },
+    {
+      "id": "multihop-015",
+      "category": "multihop",
+      "query": "比较兰汀观测站的备件库存数量和鹤鸣观测站的回传信道编号",
+      "gold_documents": [
+        "doc-15",
+        "doc-16"
+      ]
+    },
+    {
+      "id": "multihop-016",
+      "category": "multihop",
+      "query": "比较鹤鸣观测站的回传信道编号和梅坞观测站的架设海拔",
+      "gold_documents": [
+        "doc-16",
+        "doc-17"
+      ]
+    },
+    {
+      "id": "multihop-017",
+      "category": "multihop",
+      "query": "比较梅坞观测站的架设海拔和桃津观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-17",
+        "doc-18"
+      ]
+    },
+    {
+      "id": "multihop-018",
+      "category": "multihop",
+      "query": "比较桃津观测站的太阳能电池板数量和枫桥观测站的备件库存数量",
+      "gold_documents": [
+        "doc-18",
+        "doc-19"
+      ]
+    },
+    {
+      "id": "multihop-019",
+      "category": "multihop",
+      "query": "比较枫桥观测站的备件库存数量和柳湾观测站的回传信道编号",
+      "gold_documents": [
+        "doc-19",
+        "doc-20"
+      ]
+    },
+    {
+      "id": "multihop-020",
+      "category": "multihop",
+      "query": "比较柳湾观测站的回传信道编号和桂坪观测站的架设海拔",
+      "gold_documents": [
+        "doc-20",
+        "doc-21"
+      ]
+    },
+    {
+      "id": "multihop-021",
+      "category": "multihop",
+      "query": "比较桂坪观测站的架设海拔和荷塘观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-21",
+        "doc-22"
+      ]
+    },
+    {
+      "id": "multihop-022",
+      "category": "multihop",
+      "query": "比较荷塘观测站的太阳能电池板数量和菊坡观测站的备件库存数量",
+      "gold_documents": [
+        "doc-22",
+        "doc-23"
+      ]
+    },
+    {
+      "id": "multihop-023",
+      "category": "multihop",
+      "query": "比较菊坡观测站的备件库存数量和苇岸观测站的回传信道编号",
+      "gold_documents": [
+        "doc-23",
+        "doc-24"
+      ]
+    },
+    {
+      "id": "multihop-024",
+      "category": "multihop",
+      "query": "比较苇岸观测站的回传信道编号和松岭观测站的架设海拔",
+      "gold_documents": [
+        "doc-24",
+        "doc-01"
+      ]
+    },
+    {
+      "id": "multihop-025",
+      "category": "multihop",
+      "query": "比较松岭观测站的架设海拔和云岫观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-01",
+        "doc-07"
+      ]
+    },
+    {
+      "id": "multihop-026",
+      "category": "multihop",
+      "query": "比较鹿鸣观测站的太阳能电池板数量和墨池观测站的备件库存数量",
+      "gold_documents": [
+        "doc-02",
+        "doc-08"
+      ]
+    },
+    {
+      "id": "multihop-027",
+      "category": "multihop",
+      "query": "比较青禾观测站的备件库存数量和丹霞观测站的回传信道编号",
+      "gold_documents": [
+        "doc-03",
+        "doc-09"
+      ]
+    },
+    {
+      "id": "multihop-028",
+      "category": "multihop",
+      "query": "比较赤岩观测站的回传信道编号和星槎观测站的架设海拔",
+      "gold_documents": [
+        "doc-04",
+        "doc-10"
+      ]
+    },
+    {
+      "id": "multihop-029",
+      "category": "multihop",
+      "query": "比较白榆观测站的架设海拔和玉衡观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-05",
+        "doc-11"
+      ]
+    },
+    {
+      "id": "multihop-030",
+      "category": "multihop",
+      "query": "比较沧澜观测站的太阳能电池板数量和灵渠观测站的备件库存数量",
+      "gold_documents": [
+        "doc-06",
+        "doc-12"
+      ]
+    },
+    {
+      "id": "multihop-031",
+      "category": "multihop",
+      "query": "比较云岫观测站的备件库存数量和雁回观测站的回传信道编号",
+      "gold_documents": [
+        "doc-07",
+        "doc-13"
+      ]
+    },
+    {
+      "id": "multihop-032",
+      "category": "multihop",
+      "query": "比较墨池观测站的回传信道编号和竹溪观测站的架设海拔",
+      "gold_documents": [
+        "doc-08",
+        "doc-14"
+      ]
+    },
+    {
+      "id": "multihop-033",
+      "category": "multihop",
+      "query": "比较丹霞观测站的架设海拔和兰汀观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-09",
+        "doc-15"
+      ]
+    },
+    {
+      "id": "multihop-034",
+      "category": "multihop",
+      "query": "比较星槎观测站的太阳能电池板数量和鹤鸣观测站的备件库存数量",
+      "gold_documents": [
+        "doc-10",
+        "doc-16"
+      ]
+    },
+    {
+      "id": "multihop-035",
+      "category": "multihop",
+      "query": "比较玉衡观测站的备件库存数量和梅坞观测站的回传信道编号",
+      "gold_documents": [
+        "doc-11",
+        "doc-17"
+      ]
+    },
+    {
+      "id": "multihop-036",
+      "category": "multihop",
+      "query": "比较灵渠观测站的回传信道编号和桃津观测站的架设海拔",
+      "gold_documents": [
+        "doc-12",
+        "doc-18"
+      ]
+    },
+    {
+      "id": "multihop-037",
+      "category": "multihop",
+      "query": "比较雁回观测站的架设海拔和枫桥观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-13",
+        "doc-19"
+      ]
+    },
+    {
+      "id": "multihop-038",
+      "category": "multihop",
+      "query": "比较竹溪观测站的太阳能电池板数量和柳湾观测站的备件库存数量",
+      "gold_documents": [
+        "doc-14",
+        "doc-20"
+      ]
+    },
+    {
+      "id": "multihop-039",
+      "category": "multihop",
+      "query": "比较兰汀观测站的备件库存数量和桂坪观测站的回传信道编号",
+      "gold_documents": [
+        "doc-15",
+        "doc-21"
+      ]
+    },
+    {
+      "id": "multihop-040",
+      "category": "multihop",
+      "query": "比较鹤鸣观测站的回传信道编号和荷塘观测站的架设海拔",
+      "gold_documents": [
+        "doc-16",
+        "doc-22"
+      ]
+    },
+    {
+      "id": "multihop-041",
+      "category": "multihop",
+      "query": "比较梅坞观测站的架设海拔和菊坡观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-17",
+        "doc-23"
+      ]
+    },
+    {
+      "id": "multihop-042",
+      "category": "multihop",
+      "query": "比较桃津观测站的太阳能电池板数量和苇岸观测站的备件库存数量",
+      "gold_documents": [
+        "doc-18",
+        "doc-24"
+      ]
+    },
+    {
+      "id": "multihop-043",
+      "category": "multihop",
+      "query": "比较枫桥观测站的备件库存数量和松岭观测站的回传信道编号",
+      "gold_documents": [
+        "doc-19",
+        "doc-01"
+      ]
+    },
+    {
+      "id": "multihop-044",
+      "category": "multihop",
+      "query": "比较柳湾观测站的回传信道编号和鹿鸣观测站的架设海拔",
+      "gold_documents": [
+        "doc-20",
+        "doc-02"
+      ]
+    },
+    {
+      "id": "multihop-045",
+      "category": "multihop",
+      "query": "比较桂坪观测站的架设海拔和青禾观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-21",
+        "doc-03"
+      ]
+    },
+    {
+      "id": "multihop-046",
+      "category": "multihop",
+      "query": "比较荷塘观测站的太阳能电池板数量和赤岩观测站的备件库存数量",
+      "gold_documents": [
+        "doc-22",
+        "doc-04"
+      ]
+    },
+    {
+      "id": "multihop-047",
+      "category": "multihop",
+      "query": "比较菊坡观测站的备件库存数量和白榆观测站的回传信道编号",
+      "gold_documents": [
+        "doc-23",
+        "doc-05"
+      ]
+    },
+    {
+      "id": "multihop-048",
+      "category": "multihop",
+      "query": "比较苇岸观测站的回传信道编号和沧澜观测站的架设海拔",
+      "gold_documents": [
+        "doc-24",
+        "doc-06"
+      ]
+    },
+    {
+      "id": "multihop-049",
+      "category": "multihop",
+      "query": "比较松岭观测站的架设海拔和灵渠观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-01",
+        "doc-12"
+      ]
+    },
+    {
+      "id": "multihop-050",
+      "category": "multihop",
+      "query": "比较鹿鸣观测站的太阳能电池板数量和雁回观测站的备件库存数量",
+      "gold_documents": [
+        "doc-02",
+        "doc-13"
+      ]
+    },
+    {
+      "id": "multihop-051",
+      "category": "multihop",
+      "query": "比较青禾观测站的备件库存数量和竹溪观测站的回传信道编号",
+      "gold_documents": [
+        "doc-03",
+        "doc-14"
+      ]
+    },
+    {
+      "id": "multihop-052",
+      "category": "multihop",
+      "query": "比较赤岩观测站的回传信道编号和兰汀观测站的架设海拔",
+      "gold_documents": [
+        "doc-04",
+        "doc-15"
+      ]
+    },
+    {
+      "id": "multihop-053",
+      "category": "multihop",
+      "query": "比较白榆观测站的架设海拔和鹤鸣观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-05",
+        "doc-16"
+      ]
+    },
+    {
+      "id": "multihop-054",
+      "category": "multihop",
+      "query": "比较沧澜观测站的太阳能电池板数量和梅坞观测站的备件库存数量",
+      "gold_documents": [
+        "doc-06",
+        "doc-17"
+      ]
+    },
+    {
+      "id": "multihop-055",
+      "category": "multihop",
+      "query": "比较云岫观测站的备件库存数量和桃津观测站的回传信道编号",
+      "gold_documents": [
+        "doc-07",
+        "doc-18"
+      ]
+    },
+    {
+      "id": "multihop-056",
+      "category": "multihop",
+      "query": "比较墨池观测站的回传信道编号和枫桥观测站的架设海拔",
+      "gold_documents": [
+        "doc-08",
+        "doc-19"
+      ]
+    },
+    {
+      "id": "multihop-057",
+      "category": "multihop",
+      "query": "比较丹霞观测站的架设海拔和柳湾观测站的太阳能电池板数量",
+      "gold_documents": [
+        "doc-09",
+        "doc-20"
+      ]
+    },
+    {
+      "id": "multihop-058",
+      "category": "multihop",
+      "query": "比较星槎观测站的太阳能电池板数量和桂坪观测站的备件库存数量",
+      "gold_documents": [
+        "doc-10",
+        "doc-21"
+      ]
+    },
+    {
+      "id": "multihop-059",
+      "category": "multihop",
+      "query": "比较玉衡观测站的备件库存数量和荷塘观测站的回传信道编号",
+      "gold_documents": [
+        "doc-11",
+        "doc-22"
+      ]
+    },
+    {
+      "id": "multihop-060",
+      "category": "multihop",
+      "query": "比较灵渠观测站的回传信道编号和菊坡观测站的架设海拔",
+      "gold_documents": [
+        "doc-12",
+        "doc-23"
+      ]
+    },
+    {
+      "id": "temporal-001",
+      "category": "temporal",
+      "query": "2026-01-05 评审的松岭观测站方案日期是什么",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "temporal-002",
+      "category": "temporal",
+      "query": "2026-01-19 评审的鹿鸣观测站方案日期是什么",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "temporal-003",
+      "category": "temporal",
+      "query": "2026-02-02 评审的青禾观测站方案日期是什么",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "temporal-004",
+      "category": "temporal",
+      "query": "2026-02-16 评审的赤岩观测站方案日期是什么",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "temporal-005",
+      "category": "temporal",
+      "query": "2026-03-02 评审的白榆观测站方案日期是什么",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "temporal-006",
+      "category": "temporal",
+      "query": "2026-03-16 评审的沧澜观测站方案日期是什么",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "temporal-007",
+      "category": "temporal",
+      "query": "2026-03-30 评审的云岫观测站方案日期是什么",
+      "gold_documents": [
+        "doc-07"
+      ]
+    },
+    {
+      "id": "temporal-008",
+      "category": "temporal",
+      "query": "2026-04-13 评审的墨池观测站方案日期是什么",
+      "gold_documents": [
+        "doc-08"
+      ]
+    },
+    {
+      "id": "temporal-009",
+      "category": "temporal",
+      "query": "2026-04-27 评审的丹霞观测站方案日期是什么",
+      "gold_documents": [
+        "doc-09"
+      ]
+    },
+    {
+      "id": "temporal-010",
+      "category": "temporal",
+      "query": "2026-05-11 评审的星槎观测站方案日期是什么",
+      "gold_documents": [
+        "doc-10"
+      ]
+    },
+    {
+      "id": "temporal-011",
+      "category": "temporal",
+      "query": "2026-05-25 评审的玉衡观测站方案日期是什么",
+      "gold_documents": [
+        "doc-11"
+      ]
+    },
+    {
+      "id": "temporal-012",
+      "category": "temporal",
+      "query": "2026-06-08 评审的灵渠观测站方案日期是什么",
+      "gold_documents": [
+        "doc-12"
+      ]
+    },
+    {
+      "id": "temporal-013",
+      "category": "temporal",
+      "query": "2026-06-22 评审的雁回观测站方案日期是什么",
+      "gold_documents": [
+        "doc-13"
+      ]
+    },
+    {
+      "id": "temporal-014",
+      "category": "temporal",
+      "query": "2026-07-06 评审的竹溪观测站方案日期是什么",
+      "gold_documents": [
+        "doc-14"
+      ]
+    },
+    {
+      "id": "temporal-015",
+      "category": "temporal",
+      "query": "2026-07-20 评审的兰汀观测站方案日期是什么",
+      "gold_documents": [
+        "doc-15"
+      ]
+    },
+    {
+      "id": "temporal-016",
+      "category": "temporal",
+      "query": "2026-08-03 评审的鹤鸣观测站方案日期是什么",
+      "gold_documents": [
+        "doc-16"
+      ]
+    },
+    {
+      "id": "temporal-017",
+      "category": "temporal",
+      "query": "2026-08-17 评审的梅坞观测站方案日期是什么",
+      "gold_documents": [
+        "doc-17"
+      ]
+    },
+    {
+      "id": "temporal-018",
+      "category": "temporal",
+      "query": "2026-08-31 评审的桃津观测站方案日期是什么",
+      "gold_documents": [
+        "doc-18"
+      ]
+    },
+    {
+      "id": "temporal-019",
+      "category": "temporal",
+      "query": "2026-09-14 评审的枫桥观测站方案日期是什么",
+      "gold_documents": [
+        "doc-19"
+      ]
+    },
+    {
+      "id": "temporal-020",
+      "category": "temporal",
+      "query": "2026-09-28 评审的柳湾观测站方案日期是什么",
+      "gold_documents": [
+        "doc-20"
+      ]
+    },
+    {
+      "id": "temporal-021",
+      "category": "temporal",
+      "query": "2026-10-12 评审的桂坪观测站方案日期是什么",
+      "gold_documents": [
+        "doc-21"
+      ]
+    },
+    {
+      "id": "temporal-022",
+      "category": "temporal",
+      "query": "2026-10-26 评审的荷塘观测站方案日期是什么",
+      "gold_documents": [
+        "doc-22"
+      ]
+    },
+    {
+      "id": "temporal-023",
+      "category": "temporal",
+      "query": "2026-11-09 评审的菊坡观测站方案日期是什么",
+      "gold_documents": [
+        "doc-23"
+      ]
+    },
+    {
+      "id": "temporal-024",
+      "category": "temporal",
+      "query": "2026-11-23 评审的苇岸观测站方案日期是什么",
+      "gold_documents": [
+        "doc-24"
+      ]
+    },
+    {
+      "id": "temporal-025",
+      "category": "temporal",
+      "query": "历史记录中松岭观测站的方案评审日期是哪天",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "temporal-026",
+      "category": "temporal",
+      "query": "历史记录中鹿鸣观测站的方案评审日期是哪天",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "temporal-027",
+      "category": "temporal",
+      "query": "历史记录中青禾观测站的方案评审日期是哪天",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "temporal-028",
+      "category": "temporal",
+      "query": "历史记录中赤岩观测站的方案评审日期是哪天",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "temporal-029",
+      "category": "temporal",
+      "query": "历史记录中白榆观测站的方案评审日期是哪天",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "temporal-030",
+      "category": "temporal",
+      "query": "历史记录中沧澜观测站的方案评审日期是哪天",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "summary-001",
+      "category": "summary",
+      "query": "总结松岭观测站的记录有哪些",
+      "gold_documents": [
+        "doc-01"
+      ]
+    },
+    {
+      "id": "summary-002",
+      "category": "summary",
+      "query": "总结鹿鸣观测站的记录有哪些",
+      "gold_documents": [
+        "doc-02"
+      ]
+    },
+    {
+      "id": "summary-003",
+      "category": "summary",
+      "query": "总结青禾观测站的记录有哪些",
+      "gold_documents": [
+        "doc-03"
+      ]
+    },
+    {
+      "id": "summary-004",
+      "category": "summary",
+      "query": "总结赤岩观测站的记录有哪些",
+      "gold_documents": [
+        "doc-04"
+      ]
+    },
+    {
+      "id": "summary-005",
+      "category": "summary",
+      "query": "总结白榆观测站的记录有哪些",
+      "gold_documents": [
+        "doc-05"
+      ]
+    },
+    {
+      "id": "summary-006",
+      "category": "summary",
+      "query": "总结沧澜观测站的记录有哪些",
+      "gold_documents": [
+        "doc-06"
+      ]
+    },
+    {
+      "id": "summary-007",
+      "category": "summary",
+      "query": "总结云岫观测站的记录有哪些",
+      "gold_documents": [
+        "doc-07"
+      ]
+    },
+    {
+      "id": "summary-008",
+      "category": "summary",
+      "query": "总结墨池观测站的记录有哪些",
+      "gold_documents": [
+        "doc-08"
+      ]
+    },
+    {
+      "id": "summary-009",
+      "category": "summary",
+      "query": "总结丹霞观测站的记录有哪些",
+      "gold_documents": [
+        "doc-09"
+      ]
+    },
+    {
+      "id": "summary-010",
+      "category": "summary",
+      "query": "总结星槎观测站的记录有哪些",
+      "gold_documents": [
+        "doc-10"
+      ]
+    },
+    {
+      "id": "summary-011",
+      "category": "summary",
+      "query": "总结玉衡观测站的记录有哪些",
+      "gold_documents": [
+        "doc-11"
+      ]
+    },
+    {
+      "id": "summary-012",
+      "category": "summary",
+      "query": "总结灵渠观测站的记录有哪些",
+      "gold_documents": [
+        "doc-12"
+      ]
+    },
+    {
+      "id": "summary-013",
+      "category": "summary",
+      "query": "总结雁回观测站的记录有哪些",
+      "gold_documents": [
+        "doc-13"
+      ]
+    },
+    {
+      "id": "summary-014",
+      "category": "summary",
+      "query": "总结竹溪观测站的记录有哪些",
+      "gold_documents": [
+        "doc-14"
+      ]
+    },
+    {
+      "id": "summary-015",
+      "category": "summary",
+      "query": "总结兰汀观测站的记录有哪些",
+      "gold_documents": [
+        "doc-15"
+      ]
+    },
+    {
+      "id": "summary-016",
+      "category": "summary",
+      "query": "总结鹤鸣观测站的记录有哪些",
+      "gold_documents": [
+        "doc-16"
+      ]
+    },
+    {
+      "id": "summary-017",
+      "category": "summary",
+      "query": "总结梅坞观测站的记录有哪些",
+      "gold_documents": [
+        "doc-17"
+      ]
+    },
+    {
+      "id": "summary-018",
+      "category": "summary",
+      "query": "总结桃津观测站的记录有哪些",
+      "gold_documents": [
+        "doc-18"
+      ]
+    },
+    {
+      "id": "summary-019",
+      "category": "summary",
+      "query": "总结枫桥观测站的记录有哪些",
+      "gold_documents": [
+        "doc-19"
+      ]
+    },
+    {
+      "id": "summary-020",
+      "category": "summary",
+      "query": "总结柳湾观测站的记录有哪些",
+      "gold_documents": [
+        "doc-20"
+      ]
+    },
+    {
+      "id": "summary-021",
+      "category": "summary",
+      "query": "总结桂坪观测站的记录有哪些",
+      "gold_documents": [
+        "doc-21"
+      ]
+    },
+    {
+      "id": "summary-022",
+      "category": "summary",
+      "query": "总结荷塘观测站的记录有哪些",
+      "gold_documents": [
+        "doc-22"
+      ]
+    },
+    {
+      "id": "summary-023",
+      "category": "summary",
+      "query": "总结菊坡观测站的记录有哪些",
+      "gold_documents": [
+        "doc-23"
+      ]
+    },
+    {
+      "id": "summary-024",
+      "category": "summary",
+      "query": "总结苇岸观测站的记录有哪些",
+      "gold_documents": [
+        "doc-24"
+      ]
+    },
+    {
+      "id": "summary-025",
+      "category": "summary",
+      "query": "梳理松岭和墨池观测站的配置概览",
+      "gold_documents": [
+        "doc-01",
+        "doc-08"
+      ]
+    },
+    {
+      "id": "summary-026",
+      "category": "summary",
+      "query": "梳理鹿鸣和丹霞观测站的配置概览",
+      "gold_documents": [
+        "doc-02",
+        "doc-09"
+      ]
+    },
+    {
+      "id": "summary-027",
+      "category": "summary",
+      "query": "梳理青禾和星槎观测站的配置概览",
+      "gold_documents": [
+        "doc-03",
+        "doc-10"
+      ]
+    },
+    {
+      "id": "summary-028",
+      "category": "summary",
+      "query": "梳理赤岩和玉衡观测站的配置概览",
+      "gold_documents": [
+        "doc-04",
+        "doc-11"
+      ]
+    },
+    {
+      "id": "summary-029",
+      "category": "summary",
+      "query": "梳理白榆和灵渠观测站的配置概览",
+      "gold_documents": [
+        "doc-05",
+        "doc-12"
+      ]
+    },
+    {
+      "id": "summary-030",
+      "category": "summary",
+      "query": "梳理沧澜和雁回观测站的配置概览",
+      "gold_documents": [
+        "doc-06",
+        "doc-13"
+      ]
+    },
+    {
+      "id": "unanswerable-001",
+      "category": "unanswerable",
+      "query": "火星氧气舱的电解水需要多少铂电极",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-002",
+      "category": "unanswerable",
+      "query": "深海热液喷口硫化物的沉积速率怎样",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-003",
+      "category": "unanswerable",
+      "query": "热带雨林兰花依靠哪些昆虫传粉",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-004",
+      "category": "unanswerable",
+      "query": "撒哈拉骆驼迁徙路线有多长",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-005",
+      "category": "unanswerable",
+      "query": "冰川冰芯气泡保存了哪些远古气体",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-006",
+      "category": "unanswerable",
+      "query": "火山岩浆黏度受温度影响吗",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-007",
+      "category": "unanswerable",
+      "query": "蜂群摇摆舞如何编码花蜜方位",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-008",
+      "category": "unanswerable",
+      "query": "蓝鲸歌声频率随季节变化吗",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-009",
+      "category": "unanswerable",
+      "query": "珊瑚礁产卵周期与月相有关吗",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-010",
+      "category": "unanswerable",
+      "query": "候鸟地磁导航依靠何种蛋白",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-011",
+      "category": "unanswerable",
+      "query": "木星红斑风暴的风速是多少",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-012",
+      "category": "unanswerable",
+      "query": "南极磷虾群落昼夜垂直迁移规律",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-013",
+      "category": "unanswerable",
+      "query": "寒武纪三叶虫复眼结构有何特点",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-014",
+      "category": "unanswerable",
+      "query": "茶马古道马帮驮队如何渡河",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-015",
+      "category": "unanswerable",
+      "query": "敦煌壁画矿物颜料如何防止褪色",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-016",
+      "category": "unanswerable",
+      "query": "宋代汝窑天青釉的烧成温度区间",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-017",
+      "category": "unanswerable",
+      "query": "咖啡豆烘焙过程中梅拉德反应机理",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-018",
+      "category": "unanswerable",
+      "query": "葡萄酒单宁氧化后的聚合路径",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-019",
+      "category": "unanswerable",
+      "query": "面包酵母发酵产气的最佳酸碱度",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-020",
+      "category": "unanswerable",
+      "query": "紫砂陶土烧结收缩率如何测定",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-021",
+      "category": "unanswerable",
+      "query": "传统木构榫卯节点的抗震耗能性能",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-022",
+      "category": "unanswerable",
+      "query": "古琴丝弦的张力与音色关系",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-023",
+      "category": "unanswerable",
+      "query": "围棋定式演变中的厚薄判断",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-024",
+      "category": "unanswerable",
+      "query": "昆曲水磨腔的咬字归韵规则",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-025",
+      "category": "unanswerable",
+      "query": "京剧脸谱颜料层次如何区分",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-026",
+      "category": "unanswerable",
+      "query": "苗族银饰锻造中的錾刻工序",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-027",
+      "category": "unanswerable",
+      "query": "景德镇青花料分水技法要点",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-028",
+      "category": "unanswerable",
+      "query": "景泰蓝掐丝焊料配比是多少",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-029",
+      "category": "unanswerable",
+      "query": "和田玉籽料皮色成因是什么",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-030",
+      "category": "unanswerable",
+      "query": "翡翠原石雾层的识别依据",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-031",
+      "category": "unanswerable",
+      "query": "琥珀包裹体年代的测定方法",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-032",
+      "category": "unanswerable",
+      "query": "陨石球粒形成的冷却速率",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-033",
+      "category": "unanswerable",
+      "query": "月球玄武岩钛铁矿含量多少",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-034",
+      "category": "unanswerable",
+      "query": "土星环冰块颗粒的平均直径",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-035",
+      "category": "unanswerable",
+      "query": "极光带氧原子绿线波长是多少",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-036",
+      "category": "unanswerable",
+      "query": "海豚回声定位的频率范围",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-037",
+      "category": "unanswerable",
+      "query": "蝙蝠喉部发声肌肉怎样收缩",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-038",
+      "category": "unanswerable",
+      "query": "章鱼皮肤色素细胞调控机制",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-039",
+      "category": "unanswerable",
+      "query": "信天翁跨洋滑翔的气流利用",
+      "gold_documents": []
+    },
+    {
+      "id": "unanswerable-040",
+      "category": "unanswerable",
+      "query": "树懒毛发绿藻共生关系",
+      "gold_documents": []
+    }
+  ],
+  "sessions": [
+    {
+      "id": "session-01",
+      "title": "评测会话 01",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 1 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-02-02，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-02",
+      "title": "评测会话 02",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 2 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-03-03，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-03",
+      "title": "评测会话 03",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 3 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-04-04，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-04",
+      "title": "评测会话 04",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 4 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-05-05，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-05",
+      "title": "评测会话 05",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 5 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-06-06，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-06",
+      "title": "评测会话 06",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 6 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-07-07，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-07",
+      "title": "评测会话 07",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 7 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-08-08，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-08",
+      "title": "评测会话 08",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 8 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-09-09，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-09",
+      "title": "评测会话 09",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 9 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-10-10，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-10",
+      "title": "评测会话 10",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 10 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-11-11，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-11",
+      "title": "评测会话 11",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 11 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-12-12，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-12",
+      "title": "评测会话 12",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 12 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-01-13，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-13",
+      "title": "评测会话 13",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 13 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-02-14，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-14",
+      "title": "评测会话 14",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 14 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-03-15，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-15",
+      "title": "评测会话 15",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 15 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-04-16，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-16",
+      "title": "评测会话 16",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 16 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-05-17，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-17",
+      "title": "评测会话 17",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 17 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-06-18，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-18",
+      "title": "评测会话 18",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 18 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-07-19，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-19",
+      "title": "评测会话 19",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 19 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-08-20，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-20",
+      "title": "评测会话 20",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 20 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-09-21，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-21",
+      "title": "评测会话 21",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 21 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-10-22，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-22",
+      "title": "评测会话 22",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 22 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-11-23，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-23",
+      "title": "评测会话 23",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 23 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-12-24，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-24",
+      "title": "评测会话 24",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 24 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-01-25，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-25",
+      "title": "评测会话 25",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 25 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-02-26，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-26",
+      "title": "评测会话 26",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 26 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-03-27，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-27",
+      "title": "评测会话 27",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 27 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-04-01，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-28",
+      "title": "评测会话 28",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 28 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-05-02，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-29",
+      "title": "评测会话 29",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 29 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-06-03，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-30",
+      "title": "评测会话 30",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 30 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-07-04，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-31",
+      "title": "评测会话 31",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 31 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-08-05，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-32",
+      "title": "评测会话 32",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 32 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-09-06，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-33",
+      "title": "评测会话 33",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 33 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-10-07，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-34",
+      "title": "评测会话 34",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 34 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-11-08，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-35",
+      "title": "评测会话 35",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 35 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-12-09，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-36",
+      "title": "评测会话 36",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 36 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-01-10，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-37",
+      "title": "评测会话 37",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 37 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-02-11，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-38",
+      "title": "评测会话 38",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 38 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-03-12，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-39",
+      "title": "评测会话 39",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 39 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-04-13，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-40",
+      "title": "评测会话 40",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 40 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-05-14，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-41",
+      "title": "评测会话 41",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 41 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-06-15，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-42",
+      "title": "评测会话 42",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 42 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-07-16，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-43",
+      "title": "评测会话 43",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 43 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-08-17，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-44",
+      "title": "评测会话 44",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 44 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-09-18，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-45",
+      "title": "评测会话 45",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 45 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-10-19，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-46",
+      "title": "评测会话 46",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 46 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-11-20，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-47",
+      "title": "评测会话 47",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 47 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-12-21，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-48",
+      "title": "评测会话 48",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 48 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-01-22，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-49",
+      "title": "评测会话 49",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 49 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2025-02-23，仅用于会话规模验收。"
+        }
+      ]
+    },
+    {
+      "id": "session-50",
+      "title": "评测会话 50",
+      "project": "冻结评测项目",
+      "turns": [
+        {
+          "role": "user",
+          "content": "第 50 段会话：请根据已授权数据集回答松岭观测站的架设海拔，并给出引用。"
+        },
+        {
+          "role": "assistant",
+          "content": "松岭观测站的架设海拔为 1800 米。[^doc-01]"
+        },
+        {
+          "role": "user",
+          "content": "记录本次会话日期 2026-03-24，仅用于会话规模验收。"
+        }
+      ]
+    }
+  ],
+  "content_hash": "888e9bc66f0ad1e6cab560df345d3be9d62afcea9afd1f29efae38887314bcdd"
+}

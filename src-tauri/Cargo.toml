@@ -1,0 +1,23 @@
+[package]
+name = "dushu"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.77"
+publish = false
+description = "牍枢 desktop shell: Tauri window supervising the packaged local core service."
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+dushu-lifecycle = { path = "lifecycle" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+getrandom = "0.3"
+# Native Windows folder picker for onboarding/settings directory fields.
+windows = { version = "0.62.2", features = ["Win32_UI_Shell", "Win32_System_Com", "Win32_Foundation"] }
+
+[features]
+# Required by Tauri for the production webview; the CLI enables it on `tauri build`.
+custom-protocol = ["tauri/custom-protocol"]

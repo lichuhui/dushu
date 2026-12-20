@@ -1,0 +1,15 @@
+{
+  "name": "dushu",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "npm --prefix prototype run dev",
+    "build": "npm --prefix prototype run build",
+    "lint": "npm --prefix prototype run lint",
+    "test": "npm --prefix prototype run test -- --run",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

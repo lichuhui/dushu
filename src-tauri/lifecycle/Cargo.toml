@@ -1,0 +1,17 @@
+[package]
+name = "dushu-lifecycle"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.77"
+publish = false
+description = "Sidecar supervision and single-writer locking for the Dushu desktop shell. No Tauri dependency, so it stays testable and fast to compile."
+
+[dependencies]
+fs2 = "0.4"
+serde_json = "1"
+
+[[bin]]
+name = "stub-sidecar"
+path = "src/bin/stub_sidecar.rs"
+test = false
+bench = false
