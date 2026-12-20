@@ -1,6 +1,6 @@
 # AGENTS.md — 牍枢桌面端个人智能体
 
-本文件是任何执行者在改动本仓库前必须读完的操作契约。它与 `plans/dushu-plan-01.md`（执行计划）、`docs/基于 Cognee 的桌面端个人智能体 PRD.md`（需求基线）、`docs/p0-traceability.md`（P0 追踪台账）共同构成唯一事实来源。
+本文件是任何执行者在改动本仓库前必须读完的操作契约。它与 `plans/dushu-plan-01.md`（执行计划）、`docs/牍枢（Dushu）个人知识库智能体 PRD.md`（需求基线）、`docs/p0-traceability.md`（P0 追踪台账）共同构成唯一事实来源。
 
 ## 1. 目标与范围
 
