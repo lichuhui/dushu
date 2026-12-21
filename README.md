@@ -75,7 +75,7 @@
 ├─ core/          本地核心服务：API、认证、ACL、任务、消息、检索编排、备份恢复与迁移
 ├─ prototype/     桌面 UI：React 19 + Vite + TypeScript + Tailwind v4 + Raft UI、测试与界面截图
 ├─ src-tauri/     Tauri 2 桌面外壳：无边框窗口、sidecar 监督、桌面安装包与 lifecycle crate
-├─ scripts/       运行时打包、安装/升级验证、覆盖率统计与验证脚本
+├─ scripts/       在线安装、运行时打包、安装/升级验证、覆盖率统计与验证脚本
 ├─ docs/          产品需求、用户手册、需求追踪与 P0 状态记录
 ├─ plans/         分步实施计划与验证要求
 ├─ tests/         脱敏夹具与离线评测数据
@@ -85,6 +85,16 @@
 ```
 
 `src-tauri/resources/runtime/`、`src-tauri/target/`、`prototype/node_modules/`、`prototype/dist/`、`prototype/coverage/`、`core/.venv/`、`artifacts/` 等均为生成物，已由 `.gitignore` 排除，不入库。
+
+## 在线安装（Windows / PowerShell）
+
+在 PowerShell 中执行以下一行命令，即可从 GitHub Releases 下载最新版牍枢、校验 SHA-256 并静默安装到当前用户目录（无需管理员权限）：
+
+```powershell
+irm https://raw.githubusercontent.com/lichuhui/dushu/main/scripts/install.ps1 | iex
+```
+
+如需安装指定版本，可先设置 `$env:DUSHU_VERSION = 'v0.0.0'`，再执行上述命令；如需自定义安装目录，可设置 `$env:DUSHU_INSTALL_DIR`。
 
 ## 快速开始（PowerShell 7）
 
