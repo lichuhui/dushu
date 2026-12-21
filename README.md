@@ -1,5 +1,7 @@
 # 牍枢（Dushu）
 
+简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
+
 > **知识有据，协作有界。**
 
 牍枢是一款**个人知识库智能体**：以个人数据主权为核心，支持多人协作。
@@ -76,15 +78,30 @@
 ├─ prototype/     桌面 UI：React 19 + Vite + TypeScript + Tailwind v4 + Raft UI、测试与界面截图
 ├─ src-tauri/     Tauri 2 桌面外壳：无边框窗口、sidecar 监督、桌面安装包与 lifecycle crate
 ├─ scripts/       在线安装、运行时打包、安装/升级验证、覆盖率统计与验证脚本
-├─ docs/          产品需求、用户手册、需求追踪与 P0 状态记录
+├─ docs/          产品需求、用户手册、UI设计、模块地图、里程碑、错误台账与追踪记录
 ├─ plans/         分步实施计划与验证要求
 ├─ tests/         脱敏夹具与离线评测数据
+├─ 项目索引.md    仓库导航：文档入口、目录职责与代码速查
+├─ 项目记忆.md    跨会话项目上下文：架构、不变量、当前状态与剩余项
 ├─ AGENTS.md      仓库操作契约
 ├─ package.json   根级 Tauri CLI 与编排脚本
 └─ LICENSE        MIT
 ```
 
 `src-tauri/resources/runtime/`、`src-tauri/target/`、`prototype/node_modules/`、`prototype/dist/`、`prototype/coverage/`、`core/.venv/`、`artifacts/` 等均为生成物，已由 `.gitignore` 排除，不入库。
+
+## 文档导航
+
+| 文档 | 内容 |
+|---|---|
+| [项目索引](项目索引.md) | 文档入口、目录职责、核心代码与脚本速查、常用命令 |
+| [项目记忆](项目记忆.md) | 项目定位、技术架构、安全与数据不变量、当前状态、最近变更与剩余项 |
+| [UI 设计](docs/UI设计.md) | 设计原则、布局与路由、页面交互要点、截图与验收规范 |
+| [模块地图](docs/模块地图.md) | 前后端与 Rust 模块职责、API 分组、典型数据流与改动定位 |
+| [里程碑](docs/里程碑.md) | 里程碑状态、计划进度、关键验证证据、发布记录与阻塞项 |
+| [错误台账](docs/错误台账.md) | 错误响应约定、错误码目录、用户提示与维护规则 |
+| [用户手册](docs/用户手册.md) | 权限、隐私分级、资料导入、备份恢复、签名更新与卸载 |
+| [P0 追踪台账](docs/p0-traceability.md) / [P0 收口状态](docs/p0-closure-status.md) | 需求追踪与收口证据记录 |
 
 ## 在线安装（Windows / PowerShell）
 
