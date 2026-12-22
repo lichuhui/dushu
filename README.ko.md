@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/dushu-logo.svg" alt="牍枢 Logo" width="120" height="120">
+</p>
+
 # 둬수(牍枢, Dushu)
 
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | 한국어 | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
