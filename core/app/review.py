@@ -360,12 +360,25 @@ class SnapshotService:
                 },
             )
 
-        self.permissions.grant(
-            creator_id,
-            snapshot_dataset_id,
-            assignee_id,
-            permissions=["read"],
-        )
+        # Owners (including the creator) already have implicit access to the private snapshot,
+        # and PermissionService.grant refuses to change owner access (403). Skip the explicit
+        # ACL when the assignee is the creator or an owner; otherwise the snapshot is already
+        # persisted when the grant fails and leaves a half-prepared state behind.
+        with self.store.session() as db:
+            assignee = db.get(User, assignee_id)
+            assignee_has_implicit_access = bool(
+                assignee is not None
+                and (assignee.id == creator_id or (assignee.is_owner and assignee.kind == "human"))
+            )
+        if not assignee_has_implicit_access:
+            self.permissions.grant(
+                creator_id,
+                snapshot_dataset_id,
+                assignee_id,
+                permissions=["read"],
+                # Task-scoped snapshot access must not log the assignee out of their session.
+                invalidate_sessions=False,
+            )
         with self.store.session() as db:
             snapshot = db.scalar(select(TaskSnapshot).where(TaskSnapshot.task_id == task.id))
             if snapshot is None:
@@ -411,9 +424,10 @@ def close_task_snapshot(
         if grant is not None and grant.revoked_at is None:
             grant.permissions = []
             grant.revoked_at = moment
-        assignee = db.get(User, task.assignee_user_id)
-        if assignee is not None:
-            assignee.permission_version += 1
+        # Closing a task revokes only this task-scoped snapshot grant. Bumping the user's
+        # permission_version here would sign the assignee out; the ACL is re-read on every
+        # request and both caches are invalidated below, so access ends immediately.
+        dataset = db.get(Dataset, snapshot.dataset_id)
         if dataset is not None:
             dataset.acl_version += 1
         service = PermissionService(store)

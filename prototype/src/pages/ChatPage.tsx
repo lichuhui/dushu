@@ -732,7 +732,7 @@ function TaskDraftDialog({
           {!draft ? (
             <Textarea
               aria-label="任务描述"
-              placeholder="例如：核对《青岚山居改造方案 V3》，重点检查数据引用和逻辑，不要修改原文。"
+              placeholder="例如：核对《青岚计划周报》里的数字与结论是否一致，指出需要确认的地方，不要修改原文。"
               value={text}
               onChange={(event) => setText(event.target.value)}
               className="min-h-28"

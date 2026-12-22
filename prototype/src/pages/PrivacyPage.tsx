@@ -247,6 +247,9 @@ export function PrivacyWorkspace({ client }: { client?: ClientProp }) {
     try {
       await api.downloadModelComponent(componentId);
       toast.success("已开始下载模型组件", { description: "下载完成后会校验哈希并更新可用状态。" });
+      // 后台任务刚被排入队列时状态可能还没写成 downloading，稍等片刻再读一次，
+      // 之后的轮询（见下方 useEffect）会继续跟进直到完成/失败/取消。
+      await new Promise((resolve) => window.setTimeout(resolve, 250));
       await refreshComponents();
     } catch (err) {
       toast.error("无法开始下载", { description: errorText(err) });
@@ -268,6 +271,18 @@ export function PrivacyWorkspace({ client }: { client?: ClientProp }) {
       setComponentBusy(null);
     }
   };
+
+  // 组件面板打开且存在下载中的组件时持续刷新进度，下载结束（完成/失败/取消）后自动停止轮询。
+  const componentDownloading = dialogComponents.some(
+    (item) => item.state?.status === "downloading",
+  );
+  useEffect(() => {
+    if (!componentsOpen || !componentDownloading || !api) return;
+    const timer = window.setInterval(() => {
+      void refreshComponents();
+    }, 800);
+    return () => window.clearInterval(timer);
+  }, [componentsOpen, componentDownloading, api, refreshComponents]);
 
   useEffect(() => {
     if (!summary) return;

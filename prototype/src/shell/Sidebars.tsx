@@ -93,11 +93,21 @@ function SortMenu({ label }: { label: string }) {
         <ArrowUpDown />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
-        <DropdownMenuItem onClick={() => toast.info(`${label}：按手动排序（原型演示）`)}>
+        <DropdownMenuItem
+          onClick={() =>
+            toast.info(`${label}：已按手动顺序排列`, { description: "拖动条目即可调整顺序。" })
+          }
+        >
           <ArrowUpDown />
           <DropdownMenuItemLabel>手动排序</DropdownMenuItemLabel>
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => toast.info(`${label}：按最近活动排序（原型演示）`)}>
+        <DropdownMenuItem
+          onClick={() =>
+            toast.info(`${label}：暂不支持按最近活动排序`, {
+              description: "当前按手动顺序排列，拖动条目即可调整顺序。",
+            })
+          }
+        >
           <History />
           <DropdownMenuItemLabel>最近活动</DropdownMenuItemLabel>
         </DropdownMenuItem>
@@ -107,7 +117,6 @@ function SortMenu({ label }: { label: string }) {
 }
 
 function NewChannelMenu() {
-  const toast = useToast();
   const { navigate } = useNavigation();
   return (
     <DropdownMenu>
@@ -117,14 +126,17 @@ function NewChannelMenu() {
       <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuItem
           onClick={() => {
-            toast.info("新建项目", { description: "原型演示：将打开新建项目向导。" });
             navigate("projects");
           }}
         >
           <Plus />
           <DropdownMenuItemLabel>新建项目</DropdownMenuItemLabel>
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => navigate("projects")}>
+        <DropdownMenuItem
+          onClick={() => {
+            navigate("projects");
+          }}
+        >
           <Database />
           <DropdownMenuItemLabel>从资料新建…</DropdownMenuItemLabel>
         </DropdownMenuItem>

@@ -729,7 +729,12 @@ function TaskDetailPanel({
                     {task.overdue ? <Meta>· 已逾期（仅标记，不会自动取消）</Meta> : null}
                   </FieldRow>
                   <FieldRow label="资料范围">
-                    {snapshot?.dataset_display_name ?? task.dataset_id ?? "未指定"}
+                    {task.project_name && task.dataset_name
+                      ? `${task.project_name} / ${task.dataset_name}`
+                      : (task.dataset_name ??
+                        task.project_name ??
+                        snapshot?.dataset_display_name ??
+                        "未指定")}
                   </FieldRow>
                   <FieldRow label="执行权限">
                     仅比对授权资料 · {task.network_permission ? "允许联网" : "不联网"} ·{" "}
@@ -1140,7 +1145,13 @@ function TaskDetailPanel({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={finishOpen} onOpenChange={setFinishOpen}>
+      <Dialog
+        open={finishOpen}
+        onOpenChange={(open) => {
+          setFinishOpen(open);
+          if (!open) setReviewNote("");
+        }}
+      >
         <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>完成复核并关闭任务？</DialogTitle>
@@ -1167,7 +1178,13 @@ function TaskDetailPanel({
             />
           </DialogBody>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setFinishOpen(false)}>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setReviewNote("");
+                setFinishOpen(false);
+              }}
+            >
               再看看
             </Button>
             <Button variant="primary" disabled={busy} onClick={() => void submitReview("review_accept")}>
@@ -1177,7 +1194,13 @@ function TaskDetailPanel({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={returnOpen} onOpenChange={setReturnOpen}>
+      <Dialog
+        open={returnOpen}
+        onOpenChange={(open) => {
+          setReturnOpen(open);
+          if (!open) setReturnReason("");
+        }}
+      >
         <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>退回这项任务？</DialogTitle>
@@ -1199,7 +1222,13 @@ function TaskDetailPanel({
             />
           </DialogBody>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setReturnOpen(false)}>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setReturnReason("");
+                setReturnOpen(false);
+              }}
+            >
               取消
             </Button>
             <Button variant="danger" disabled={busy || !returnReason.trim()} onClick={() => void submitReview("review_return")}>
@@ -1209,7 +1238,13 @@ function TaskDetailPanel({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={rejectOpen} onOpenChange={setRejectOpen}>
+      <Dialog
+        open={rejectOpen}
+        onOpenChange={(open) => {
+          setRejectOpen(open);
+          if (!open) setRejectReason("");
+        }}
+      >
         <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>拒绝这项任务？</DialogTitle>
@@ -1231,7 +1266,13 @@ function TaskDetailPanel({
             />
           </DialogBody>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setRejectOpen(false)}>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setRejectReason("");
+                setRejectOpen(false);
+              }}
+            >
               取消
             </Button>
             <Button variant="danger" disabled={busy || !rejectReason.trim()} onClick={() => void submitReview("review_reject")}>
@@ -1643,7 +1684,7 @@ function NewTaskDialog({
               </Button>
               <Button
                 variant="primary"
-                disabled={busy || (draft.requires_confirmation && !authorized)}
+                disabled={busy || draft.needs_clarification || (draft.requires_confirmation && !authorized)}
                 onClick={() => void confirmDraft()}
               >
                 确认并分派任务

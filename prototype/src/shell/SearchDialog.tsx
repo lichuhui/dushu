@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import {
   Brain,
@@ -7,6 +7,7 @@ import {
   FileText,
   FolderClosed,
   Lock,
+  MessagesSquare,
   Search,
   Settings,
   Users,
@@ -24,11 +25,27 @@ import {
   Text,
   useToast,
 } from "@botiverse/raft-ui";
+import type {
+  DocumentSummary,
+  MemberSummary,
+  MemoryEntry,
+  ProjectSummary,
+  TaskSummary,
+} from "@/lib/api";
+import {
+  errorText,
+  taskStatusLabel,
+  taskTypeLabel,
+  useResolvedClient,
+  type ClientProp,
+} from "@/lib/live";
 import { useNavigation } from "@/lib/router";
 import { Caption, Meta } from "@/ui/Text";
 
-type SearchEntry = {
-  group: "任务" | "项目与资料" | "成员" | "记忆" | "页面";
+type SearchGroup = "任务" | "项目与资料" | "成员" | "记忆" | "页面";
+
+export type SearchEntry = {
+  group: SearchGroup;
   title: string;
   subtitle: string;
   href: string;
@@ -36,86 +53,71 @@ type SearchEntry = {
   keywords: string;
 };
 
-const ENTRIES: SearchEntry[] = [
+/** Real records the global search is built from; every list is fetched from the core service. */
+export type SearchSource = {
+  projects: ProjectSummary[];
+  documents: (DocumentSummary & { dataset_name?: string; project_name?: string })[];
+  tasks: TaskSummary[];
+  members: MemberSummary[];
+  memories: MemoryEntry[];
+};
+
+export const EMPTY_SEARCH_SOURCE: SearchSource = {
+  projects: [],
+  documents: [],
+  tasks: [],
+  members: [],
+  memories: [],
+};
+
+const PAGE_ENTRIES: SearchEntry[] = [
   {
-    group: "任务",
-    title: "核对《青岚山居改造方案 V3》",
-    subtitle: "T-2026-0142 · 待我复核 · 5 条问题",
-    href: "tasks?task=T-2026-0142",
-    icon: <CheckSquare />,
-    keywords: "hedui qinglan fangan v3 核对 复核 任务",
+    group: "页面",
+    title: "对话",
+    subtitle: "向本地资料提问并查看引用",
+    href: "chat",
+    icon: <MessagesSquare />,
+    keywords: "duihua chat 对话 问答 提问",
   },
   {
-    group: "任务",
-    title: "补充《消防指引》正式版全文",
-    subtitle: "T-2026-0145 · 需补充资料",
-    href: "tasks?task=T-2026-0145&view=supplement",
+    group: "页面",
+    title: "收件箱",
+    subtitle: "任务通知与待处理提醒",
+    href: "inbox",
     icon: <CheckSquare />,
-    keywords: "xiaofang zhiyin 补充资料 消防",
+    keywords: "shouxinxiang inbox 收件箱 通知 提醒",
   },
   {
-    group: "任务",
-    title: "汇总 12 月客户访谈的共性诉求",
-    subtitle: "T-2026-0141 · 待我复核",
-    href: "tasks?task=T-2026-0141",
+    group: "页面",
+    title: "任务",
+    subtitle: "任务列表、复核与委派",
+    href: "tasks",
     icon: <CheckSquare />,
-    keywords: "fangtan 客户访谈 汇总",
+    keywords: "renwu tasks 任务 复核 委派",
   },
   {
-    group: "项目与资料",
-    title: "青岚山居改造",
-    subtitle: "私有项目 · ds_qinglan · 6 份资料",
-    href: "projects?project=qinglan",
+    group: "页面",
+    title: "项目与资料",
+    subtitle: "项目、数据集与文档导入",
+    href: "projects",
     icon: <FolderClosed />,
-    keywords: "qinglan 青岚 山居 项目",
+    keywords: "xiangmu ziliao projects 项目 资料 文档",
   },
   {
-    group: "项目与资料",
-    title: "青岚山居改造方案 V3",
-    subtitle: "文稿 · 已就绪 · sha 9f2a41c7…",
-    href: "projects?doc=doc-plan-v3",
-    icon: <FileText />,
-    keywords: "fangan v3 方案 资料 文档",
-  },
-  {
-    group: "项目与资料",
-    title: "预算明细表 V2",
-    subtitle: "表格 · 已就绪 · 合计 121.60 万元",
-    href: "projects?doc=doc-budget-v2",
-    icon: <FileText />,
-    keywords: "yusuan 预算 明细表 v2",
-  },
-  {
-    group: "成员",
-    title: "周遥",
-    subtitle: "提交助理 · 内置模型 Qwen3-14B（本地）",
-    href: "members?member=zhouyao",
-    icon: <Users />,
-    keywords: "zhouyao 周遥 助理 agent",
-  },
-  {
-    group: "成员",
-    title: "许安",
-    subtitle: "成员 · 季度复盘 可更新",
-    href: "members?member=xu",
-    icon: <Users />,
-    keywords: "xuan 许安 成员",
-  },
-  {
-    group: "记忆",
-    title: "青岚山居改造的预算口径以《预算明细表 V2》为准",
-    subtitle: "事实 · 生效中 · 项目 青岚山居改造",
-    href: "memory?view=long",
+    group: "页面",
+    title: "记忆",
+    subtitle: "记忆条目、冲突与校正",
+    href: "memory",
     icon: <Brain />,
-    keywords: "jiyi 记忆 预算 口径",
+    keywords: "jiyi memory 记忆 偏好 冲突",
   },
   {
-    group: "记忆",
-    title: "施工周期：90 天还是 92 天？",
-    subtitle: "冲突 · 待裁决",
-    href: "memory?view=conflicts",
-    icon: <Brain />,
-    keywords: "chongtu 冲突 工期 施工周期",
+    group: "页面",
+    title: "成员与权限",
+    subtitle: "本机账号、成员与数据集权限",
+    href: "members",
+    icon: <Users />,
+    keywords: "chengyuan members 成员 权限",
   },
   {
     group: "页面",
@@ -135,35 +137,171 @@ const ENTRIES: SearchEntry[] = [
   },
 ];
 
-const GROUP_ORDER: SearchEntry["group"][] = ["任务", "项目与资料", "成员", "记忆", "页面"];
+const DOCUMENT_STATUS_LABEL: Record<string, string> = {
+  ready: "已就绪",
+  queued: "排队中",
+  processing: "处理中",
+  importing: "导入中",
+  failed: "处理失败",
+  deleted: "已删除",
+};
+
+const MEMORY_KIND_LABEL: Record<string, string> = {
+  decision: "决定",
+  preference: "偏好",
+  event: "事件",
+  task: "任务",
+  fact: "事实",
+};
+
+const MEMORY_STATUS_LABEL: Record<string, string> = {
+  current: "生效中",
+  superseded: "已被替代",
+  disputed: "存在冲突",
+};
+
+/** Turn live records into searchable entries; nothing here is demo data. */
+export function buildSearchEntries(source: SearchSource): SearchEntry[] {
+  const entries: SearchEntry[] = [];
+  for (const task of source.tasks) {
+    const scope = task.project_name || task.dataset_name || "";
+    entries.push({
+      group: "任务",
+      title: task.title,
+      subtitle: `${taskStatusLabel(task.status)} · ${taskTypeLabel(task.task_type)}`,
+      href: `tasks?task=${encodeURIComponent(task.id)}`,
+      icon: <CheckSquare />,
+      keywords: `${task.id} ${task.title} ${scope} 任务 复核 委派`,
+    });
+  }
+  for (const project of source.projects) {
+    entries.push({
+      group: "项目与资料",
+      title: project.name,
+      subtitle: `私有项目 · ${project.datasets.length} 个数据集`,
+      href: `projects?project=${encodeURIComponent(project.id)}`,
+      icon: <FolderClosed />,
+      keywords: `${project.name} 项目`,
+    });
+  }
+  for (const doc of source.documents) {
+    const title = doc.title || doc.original_filename;
+    entries.push({
+      group: "项目与资料",
+      title,
+      subtitle: `${doc.dataset_name ?? "资料"} · ${DOCUMENT_STATUS_LABEL[doc.status] ?? doc.status} · ${doc.data_class}`,
+      href: `projects?doc=${encodeURIComponent(doc.id)}`,
+      icon: <FileText />,
+      keywords: `${title} ${doc.original_filename} ${doc.dataset_name ?? ""} ${doc.data_class} 资料 文档`,
+    });
+  }
+  for (const member of source.members) {
+    entries.push({
+      group: "成员",
+      title: member.display_name || member.email,
+      subtitle: `${member.is_owner ? "所有者" : member.kind === "human" ? "成员" : "搭档"} · ${member.email}`,
+      href: `members?member=${encodeURIComponent(member.id)}`,
+      icon: <Users />,
+      keywords: `${member.display_name} ${member.email} 成员 账号 权限`,
+    });
+  }
+  for (const memory of source.memories) {
+    const kind = MEMORY_KIND_LABEL[memory.kind] ?? memory.kind;
+    const status = MEMORY_STATUS_LABEL[memory.status] ?? memory.status;
+    entries.push({
+      group: "记忆",
+      title: memory.text,
+      subtitle: `${kind} · ${status}${memory.project_name ? ` · 项目 ${memory.project_name}` : ""}`,
+      href: "memory",
+      icon: <Brain />,
+      keywords: `${memory.text} ${kind} ${memory.project_name ?? ""} 记忆`,
+    });
+  }
+  entries.push(...PAGE_ENTRIES);
+  return entries;
+}
+
+const GROUP_ORDER: SearchGroup[] = ["任务", "项目与资料", "成员", "记忆", "页面"];
 
 export function SearchDialog({
   open,
   onOpenChange,
+  client,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  client?: ClientProp;
 }) {
   const { navigate } = useNavigation();
   const toast = useToast();
+  const { api, connecting, reconnect } = useResolvedClient(client);
   const [query, setQuery] = useState("");
+  const [source, setSource] = useState<SearchSource>(EMPTY_SEARCH_SOURCE);
+  const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    if (!api) return;
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const [projectsRes, tasksRes, membersRes, memoriesRes] = await Promise.all([
+        api.listProjects().catch(() => ({ projects: [] as ProjectSummary[] })),
+        api.listTasks().catch(() => ({ tasks: [] as TaskSummary[] })),
+        // Members are owner-only; a member simply sees no member results.
+        api.listMembers().catch(() => ({ members: [] as MemberSummary[] })),
+        api.listMemoryEntries().catch(() => ({ entries: [] as MemoryEntry[] })),
+      ]);
+      const documentLists = await Promise.all(
+        projectsRes.projects.flatMap((project) =>
+          project.datasets.map(async (dataset) => {
+            const res = await api.listDocuments(dataset.id).catch(() => ({ documents: [] }));
+            return res.documents.map((doc) => ({
+              ...doc,
+              dataset_name: dataset.display_name,
+              project_name: project.name,
+            }));
+          }),
+        ),
+      );
+      setSource({
+        projects: projectsRes.projects,
+        documents: documentLists.flat(),
+        tasks: tasksRes.tasks,
+        members: membersRes.members,
+        memories: memoriesRes.entries,
+      });
+    } catch (error) {
+      setLoadError(errorText(error));
+    } finally {
+      setLoading(false);
+    }
+  }, [api]);
+
+  const entries = useMemo(() => buildSearchEntries(source), [source]);
 
   useEffect(() => {
-    if (!open) setQuery("");
-  }, [open]);
+    if (!open) {
+      setQuery("");
+      return;
+    }
+    void load();
+  }, [open, load]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     const matched = q
-      ? ENTRIES.filter((entry) =>
+      ? entries.filter((entry) =>
           `${entry.title} ${entry.subtitle} ${entry.keywords}`.toLowerCase().includes(q),
         )
-      : ENTRIES.slice(0, 8);
+      : entries.filter((entry) => entry.group !== "页面").slice(0, 8).concat(
+          PAGE_ENTRIES.slice(0, 4),
+        );
     return GROUP_ORDER.map((group) => ({
       group,
       items: matched.filter((entry) => entry.group === group),
     })).filter((section) => section.items.length > 0);
-  }, [query]);
+  }, [entries, query]);
 
   const openEntry = (entry: SearchEntry) => {
     onOpenChange(false);
@@ -198,13 +336,31 @@ export function SearchDialog({
           </div>
 
           <ScrollArea className="max-h-[min(56vh,460px)]" contentClassName="grid content-start gap-3 pe-0.5">
-            {results.length === 0 ? (
+            {!api ? (
+              <div className="grid justify-items-center gap-2 px-4 py-10 text-center">
+                <Text.Sans size="small" className="font-bold">
+                  {connecting ? "正在连接本地核心服务…" : "尚未连接本地核心服务"}
+                </Text.Sans>
+                {!connecting ? (
+                  <>
+                    <Caption>连接成功后即可搜索本机空间里的任务、资料与成员。</Caption>
+                    <button
+                      type="button"
+                      className="text-caption font-medium text-foreground underline underline-offset-2 hover:no-underline"
+                      onClick={() => void reconnect()}
+                    >
+                      重新连接
+                    </button>
+                  </>
+                ) : null}
+              </div>
+            ) : results.length === 0 ? (
               <div className="grid justify-items-center gap-1 px-4 py-10 text-center">
                 <Text.Sans size="small" className="font-bold">
-                  没有找到「{query}」
+                  {loading ? "正在读取本机空间内容…" : loadError ? "暂时无法读取本机空间内容" : `没有找到「${query}」`}
                 </Text.Sans>
                 <Caption>
-                  换个关键词试试，例如「方案」「复核」「预算」。
+                  {loadError ?? (loading ? "稍等片刻，正在读取任务、项目与资料。" : "换个关键词试试，或直接搜索页面名称。")}
                 </Caption>
               </div>
             ) : (

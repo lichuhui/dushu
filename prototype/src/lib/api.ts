@@ -17,7 +17,8 @@ export interface CoreConnection {
 export interface CheckResult {
   name: string
   ok: boolean
-  detail?: string | null
+  /** The core may report structured details (e.g. disk_space reports free/required bytes). */
+  detail?: string | number | boolean | Record<string, unknown> | null
   message?: string | null
 }
 
@@ -869,6 +870,8 @@ export interface KeyValueStorage {
 
 export const SESSION_STORAGE_KEY = 'dushu.session'
 export const SESSION_USER_STORAGE_KEY = 'dushu.session.user'
+/** Fired on window when the core rejects the stored session (revoked, expired or invalidated). */
+export const DUSHU_SESSION_INVALID_EVENT = 'dushu:session-invalid'
 
 class MemoryStorage implements KeyValueStorage {
   private values = new Map<string, string>()
@@ -1019,7 +1022,9 @@ export interface TaskChecklistItem {
 export interface TaskSummary {
   id: string
   project_id: string
+  project_name?: string | null
   dataset_id: string
+  dataset_name?: string | null
   task_input_dataset_id: string | null
   title: string
   task_type: string
@@ -1310,11 +1315,15 @@ export class DushuApiClient {
     }
     if (!response.ok) {
       const envelope = payload as { error?: { code?: string; message?: string } } | null
-      throw new DushuApiError(
-        envelope?.error?.code ?? `http_${response.status}`,
-        envelope?.error?.message,
-        response.status,
-      )
+      const code = envelope?.error?.code ?? `http_${response.status}`
+      if (code === 'session_invalid') {
+        // 会话被撤销、过期或因权限变更失效：清掉本窗口残留的会话并通知外壳回到登录页。
+        this.clearSessionToken()
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new Event(DUSHU_SESSION_INVALID_EVENT))
+        }
+      }
+      throw new DushuApiError(code, envelope?.error?.message, response.status)
     }
     return payload as T
   }
@@ -2336,7 +2345,7 @@ let cachedClient: Promise<DushuApiClient | null> | null = null
 
 export function getApiClient(): Promise<DushuApiClient | null> {
   if (!cachedClient) {
-    cachedClient = resolveCoreConnection()
+    const pending = resolveCoreConnection()
       .then((connection) =>
         connection
           ? new DushuApiClient({
@@ -2346,6 +2355,12 @@ export function getApiClient(): Promise<DushuApiClient | null> {
           : null,
       )
       .catch(() => null)
+    cachedClient = pending
+    // Never cache a failed discovery: once the core is up, a later call should connect
+    // without the user having to press "reconnect".
+    void pending.then((client) => {
+      if (!client && cachedClient === pending) cachedClient = null
+    })
   }
   return cachedClient
 }

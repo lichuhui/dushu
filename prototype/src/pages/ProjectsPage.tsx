@@ -799,22 +799,22 @@ export function ProjectsWorkspace({ projectId, docId }: { projectId?: string; do
     }
   };
 
-  const uploadFile = async (file: File) => {
-    if (!api || !importDatasetId) return;
+  const uploadFile = async (file: File, targetDatasetId = importDatasetId, level = importLevel) => {
+    if (!api || !targetDatasetId) return;
     setBusy(true);
     setError(null);
     try {
-      const submission = await api.uploadDocument(importDatasetId, file, { dataClass: importLevel });
+      const submission = await api.uploadDocument(targetDatasetId, file, { dataClass: level });
       if (submission.duplicate) {
         toast.info("资料未重复保存", { description: "相同内容已存在于此数据集，已返回已有资料。" });
       } else {
         toast.success(`已加入导入队列：${submission.document.title}`, {
-          description: `标注为 ${importLevel}；解析完成前不参与问答检索。`,
+          description: `标注为 ${level}；解析完成前不参与问答检索。`,
         });
       }
       setImportOpen(false);
       await loadProjects();
-      if (importDatasetId === selectedDatasetId) await loadDataset();
+      if (targetDatasetId === selectedDatasetId) await loadDataset();
       const targetProject = projects.find((item) =>
         item.datasets.some((dataset) => dataset.id === submission.document.dataset_id),
       );
@@ -825,7 +825,7 @@ export function ProjectsWorkspace({ projectId, docId }: { projectId?: string; do
       } else {
         navigate(`projects?doc=${submission.document.id}`);
       }
-      if (importDatasetId === selectedDatasetId) await openDocument(submission.document.id);
+      if (targetDatasetId === selectedDatasetId) await openDocument(submission.document.id);
     } catch (err) {
       setError(errorText(err));
     } finally {
@@ -1193,7 +1193,8 @@ export function ProjectsWorkspace({ projectId, docId }: { projectId?: string; do
                             if (file && activeDataset) {
                               setImportDatasetId(activeDataset.id);
                               setImportLevel(activeDataset.data_class);
-                              void uploadFile(file);
+                              // 直接把当前数据集与级别传给上传逻辑：此刻的 state 还没重渲染，读闭包会拿到旧值。
+                              void uploadFile(file, activeDataset.id, activeDataset.data_class);
                             }
                           }}
                         />

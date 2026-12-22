@@ -8,20 +8,12 @@ import {
   History,
   Lock,
   Minus,
-  RotateCw,
   Search,
   Square,
   X,
 } from "lucide-react";
 import {
   Button,
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -54,7 +46,6 @@ import {
   TooltipTrigger,
   WorkspaceButton,
   WorkspaceButtonName,
-  helperText,
   useToast,
 } from "@botiverse/raft-ui";
 import { WebTopBarCenter, WebTopBarEnd, WebTopBarRoot, WebTopBarStart } from "@botiverse/raft-ui/wip";
@@ -90,8 +81,7 @@ function describeHref(href: string) {
   const base = DESTINATION_LABELS[route.destination];
   if (route.destination === "tasks" && route.params.task) return `${base} · ${route.params.task}`;
   if (route.destination === "projects" && route.params.doc) return `${base} · 资料详情`;
-  if (route.destination === "chat" && route.params.c === "dm-zhouyao") return `${base} · 周遥`;
-  if (route.destination === "chat" && route.params.c === "channel-qinglan") return `${base} · 青岚山居改造`;
+  if (route.destination === "projects" && route.params.project) return `${base} · 项目`;
   if (route.destination === "memory" && route.params.view) return `${base} · ${memoryViewLabel(route.params.view)}`;
   if (route.destination === "settings" && route.params.section) return `${base} · ${settingsSectionLabel(route.params.section)}`;
   return base;
@@ -124,7 +114,6 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { back, forward, canBack, canForward, history, historyIndex, jumpTo, navigate, route } = useNavigation();
   const toast = useToast();
   const { api } = useResolvedClient();
-  const [updateOpen, setUpdateOpen] = useState(false);
   const [maximized, setMaximized] = useState(false);
   const [notifications, setNotifications] = useState<TaskNotification[]>([]);
 
@@ -191,13 +180,6 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
     [history],
   );
 
-  const handleRestart = useCallback(() => {
-    setUpdateOpen(false);
-    toast.info("已安排重启", {
-      description: "原型演示：桌面壳会在保存草稿后自动重启，正在运行的任务从检查点继续。",
-    });
-  }, [toast]);
-
   // The native title bar is removed (decorations: false); these buttons drive the real window
   // inside the Tauri shell and explain themselves in a plain browser preview.
   const runWindowControl = useCallback(
@@ -251,31 +233,22 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
                   牍枢
                 </Text.Sans>
                 <Meta className="block">
-                  v0.9.3 · 本机工作区
+                  本机工作区 · 数据只保存在这台设备
                 </Meta>
               </div>
             </div>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => navigate("overview")}>
-              <span className="grid size-4 place-items-center font-mono text-label font-bold">Aa</span>
-              <DropdownMenuItemLabel>设计总览</DropdownMenuItemLabel>
+            <DropdownMenuItem onClick={() => navigate("onboarding?step=1")}>
+              <Lock />
+              <DropdownMenuItemLabel>登录与切换账号</DropdownMenuItemLabel>
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate("onboarding")}>
-              <RotateCw />
-              <DropdownMenuItemLabel>首次运行演示</DropdownMenuItemLabel>
+            <DropdownMenuItem onClick={() => navigate("settings?section=backup")}>
+              <History />
+              <DropdownMenuItemLabel>备份与恢复</DropdownMenuItemLabel>
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => navigate("settings?section=about")}>
               <History />
-              <DropdownMenuItemLabel>检查更新</DropdownMenuItemLabel>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              onClick={() =>
-                toast.info("已锁定窗口", { description: "原型演示：本机账号解锁后才能继续查看项目资料。" })
-              }
-            >
-              <Lock />
-              <DropdownMenuItemLabel>锁定窗口</DropdownMenuItemLabel>
+              <DropdownMenuItemLabel>检查更新与关于</DropdownMenuItemLabel>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -345,24 +318,6 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
       </WebTopBarCenter>
 
       <WebTopBarEnd data-tauri-drag-region>
-        <div className="relative me-3">
-          <Button
-            variant="default"
-            size="md"
-            className="px-3.5"
-            onClick={() => setUpdateOpen(true)}
-          >
-            <RotateCw />
-            重启以更新
-          </Button>
-          <Status
-            aria-hidden
-            variant="accent"
-            size="md"
-            className="pointer-events-none absolute -top-[5px] -right-[2px]"
-          />
-        </div>
-
         <NotificationCenter>
           <NotificationCenterTrigger aria-label={`通知，${unreadCount} 条未读`} />
           <NotificationCenterPopup sideOffset={8} align="end" size="md">
@@ -435,35 +390,6 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           </Button>
         </fieldset>
       </WebTopBarEnd>
-
-      <Dialog open={updateOpen} onOpenChange={setUpdateOpen}>
-        <DialogContent size="md">
-          <DialogHeader>
-            <DialogTitle>现在重启以应用更新？</DialogTitle>
-          </DialogHeader>
-          <DialogBody className="grid gap-3">
-            <DialogDescription>
-              {helperText("更新 v0.9.4 已下载并通过签名校验。重启会先保存当前草稿，不影响正在进行的任务。", {
-                why: "consequence",
-                about: "update",
-              })}
-            </DialogDescription>
-            <ul className="m-0 grid gap-1.5 ps-4 text-subhead text-foreground">
-              <li>周遥 处理中的任务会在重启后从最近一个检查点继续，不会重复提交。</li>
-              <li>更新只替换程序文件；项目资料、记忆与备份目录保持原位。</li>
-              <li>本原型在浏览器中运行，确认后只会给出提示，不会真的重启。</li>
-            </ul>
-          </DialogBody>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setUpdateOpen(false)}>
-              稍后
-            </Button>
-            <Button variant="primary" onClick={handleRestart}>
-              立即重启
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </WebTopBarRoot>
   );
 }

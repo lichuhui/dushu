@@ -46,6 +46,38 @@ import { Caption, Code, Meta } from "@/ui/Text";
 
 const STEP_TITLES = ["创建所有者", "选择模型模式", "数据目录与备份", "环境自检", "导入第一份资料"];
 
+/** Render an environment check detail that the core may report as text, number or object. */
+export function formatCheckDetail(check: {
+  name: string;
+  ok?: boolean;
+  detail?: string | number | boolean | Record<string, unknown> | null;
+  message?: string | null;
+}): string {
+  const fallback = check.message || `${check.name} 检查`;
+  const detail = check.detail;
+  if (detail === null || detail === undefined) return fallback;
+  if (typeof detail === "string") return detail || fallback;
+  if (typeof detail === "number" || typeof detail === "boolean") return String(detail);
+  const free = detail.free_bytes;
+  const required = detail.required_bytes;
+  if (typeof free === "number" && typeof required === "number") {
+    const toMb = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(0)} MB`;
+    return `磁盘可用 ${toMb(free)}，至少需要 ${toMb(required)}`;
+  }
+  const parts = Object.entries(detail).map(([key, value]) => `${key}: ${String(value)}`);
+  return parts.length > 0 ? parts.join(" · ") : fallback;
+}
+
+const CHECK_LABELS: Record<string, string> = {
+  python: "Python 运行时",
+  architecture: "系统架构",
+  disk_space: "磁盘空间",
+  data_dir_writable: "数据目录可写",
+  read_write_probe: "读写探针",
+  metadata_store: "元数据存储",
+  local_key: "本地密钥",
+};
+
 const LEVEL_OPTIONS: { value: DataClass; label: string }[] = [
   { value: "L1", label: "L1 一般资料 · 公开材料、普通读书笔记" },
   { value: "L2", label: "L2 私人资料 · 私人笔记、项目记录、联系人信息" },
@@ -504,7 +536,9 @@ export function OnboardingWorkspace({
 
   const initialized = Boolean(status?.initialized);
 
-  if (initialized) {
+  // 初始化成功后继续停留在五步向导里，让用户看到「环境自检」与「导入第一份资料」，
+  // 而不是立刻切到已初始化账号页把后两步吞掉。
+  if (initialized && !initResult) {
     return frame(
       <>
         <section className="grid gap-4 rounded-container border-[1.5px] border-sticker-ink bg-layer-canvas p-6 shadow-float">
@@ -713,9 +747,9 @@ export function OnboardingWorkspace({
               : "未安装本地模型组件；资料管理、权限与备份等非 AI 功能仍可使用。"),
         },
         ...report.compatibility.checks.map((check) => ({
-          label: check.name,
+          label: CHECK_LABELS[check.name] ?? check.name,
           ok: check.ok,
-          detail: check.detail || check.message || "兼容性检查",
+          detail: formatCheckDetail(check),
         })),
       ]
     : [];

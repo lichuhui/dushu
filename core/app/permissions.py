@@ -293,6 +293,7 @@ class PermissionService:
         *,
         role_template: str | None = None,
         permissions: list[str] | None = None,
+        invalidate_sessions: bool = True,
     ) -> AclGrant:
         """Grant or replace a user's ACL on one dataset (by ID); bumps all versions."""
 
@@ -358,9 +359,14 @@ class PermissionService:
                 grant.revoked_at = None
             db.flush()
 
-            target.permission_version += 1
+            # Ephemeral per-task snapshots pass invalidate_sessions=False: granting or
+            # revoking access to a task_input snapshot dataset must not sign the assignee
+            # out of their other work. Effective permissions are still read from the ACL
+            # on every request and both caches are invalidated below.
+            if invalidate_sessions:
+                target.permission_version += 1
+                self._revoke_active_sessions(db, target.id, now)
             dataset.acl_version += 1
-            self._revoke_active_sessions(db, target.id, now)
             self.cache.invalidate_user(target.id)
             self.cache.invalidate_dataset(dataset.id)
             record_audit(
@@ -375,6 +381,7 @@ class PermissionService:
                     "permissions": sorted(requested),
                     "role_template": role_template or "explicit",
                     "version": target.permission_version,
+                    "sessions_invalidated": invalidate_sessions,
                 },
             )
             return grant

@@ -8,6 +8,7 @@ import {
   Ellipsis,
   FileCode2,
   ListChecks,
+  Lock,
   MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
@@ -140,18 +141,18 @@ export function Rail({
             <TooltipContent side="right">更多</TooltipContent>
           </Tooltip>
           <DropdownMenuContent side="right" align="end" className="w-56">
-            <DropdownMenuItem onClick={() => navigate("overview")}>
-              <MessageSquare />
-              <DropdownMenuItemLabel>设计总览</DropdownMenuItemLabel>
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate("onboarding")}>
-              <ClipboardCheck />
-              <DropdownMenuItemLabel>首次运行演示</DropdownMenuItemLabel>
+            <DropdownMenuItem onClick={() => navigate("onboarding?step=1")}>
+              <Lock />
+              <DropdownMenuItemLabel>登录与切换账号</DropdownMenuItemLabel>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => navigate("settings?section=backup")}>
               <Settings />
               <DropdownMenuItemLabel>备份与恢复</DropdownMenuItemLabel>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => navigate("settings?section=about")}>
+              <ClipboardCheck />
+              <DropdownMenuItemLabel>更新与关于</DropdownMenuItemLabel>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -185,13 +186,13 @@ export function Rail({
             <TooltipContent side="right">帮助</TooltipContent>
           </Tooltip>
           <DropdownMenuContent side="right" align="end" className="w-56">
-            <DropdownMenuItem onClick={() => navigate("overview")}>
-              <FileCode2 />
-              <DropdownMenuItemLabel>设计规范速查</DropdownMenuItemLabel>
+            <DropdownMenuItem onClick={() => navigate("onboarding?step=1")}>
+              <Lock />
+              <DropdownMenuItemLabel>登录与切换账号</DropdownMenuItemLabel>
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate("onboarding")}>
-              <ClipboardCheck />
-              <DropdownMenuItemLabel>首次运行演示</DropdownMenuItemLabel>
+            <DropdownMenuItem onClick={() => navigate("settings?section=backup")}>
+              <FileCode2 />
+              <DropdownMenuItemLabel>备份与恢复</DropdownMenuItemLabel>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => navigate("settings?section=about")}>

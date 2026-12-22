@@ -78,7 +78,7 @@ def _resolve_member(
                 "assignee",
                 "missing_assignee",
                 [{"id": str(m["id"]), "name": str(m.get("display_name") or "")} for m in members],
-                "Please choose who should receive this task.",
+                "请选择这项任务的执行者。",
             )
         )
         return None, 0
@@ -99,7 +99,7 @@ def _resolve_member(
                 "assignee",
                 "same_name_members" if same_name else "multiple_members",
                 candidates,
-                "More than one member matches; please choose the assignee.",
+                "匹配到多位成员。请明确选择执行者。",
             )
         )
         return None, len(candidates)
@@ -121,7 +121,7 @@ def _resolve_member(
                 "assignee",
                 "same_name_members",
                 candidates,
-                "Several members share this name; please pick one.",
+                "有多位成员同名。请指定其中一位。",
             )
         )
         return None, len(candidates)
@@ -156,7 +156,7 @@ def _resolve_task_type(text: str, ambiguities: list[dict[str, Any]]) -> str:
                 "task_type",
                 "multiple_task_types",
                 [{"id": item, "name": item} for item in matched],
-                "Several task types match this request; please pick one.",
+                "请求同时匹配了多种任务类型。请明确选择一种。",
             )
         )
         return "general"
@@ -194,7 +194,7 @@ def _resolve_article(
                         {"id": str(doc["id"]), "name": str(doc.get("title") or "")}
                         for doc in documents
                     ],
-                    "Review tasks need an explicit article.",
+                    "核对类任务需要明确指定待核对的文档。",
                 )
             )
             return None
@@ -211,7 +211,7 @@ def _resolve_article(
                 if len({c["name"] for c in candidates}) > 1
                 else "same_name_articles",
                 candidates,
-                "More than one article matches; please pick one.",
+                "匹配到多篇文档。请明确选择一篇。",
             )
         )
         return None
@@ -226,7 +226,7 @@ def _resolve_article(
                 "article",
                 "same_name_articles",
                 candidates,
-                "Several articles share this title; please pick one.",
+                "有多篇文档标题相同。请指定其中一篇。",
             )
         )
         return None
@@ -276,7 +276,7 @@ def _resolve_deadline(
                 "deadline",
                 "invalid_deadline" if invalid else "multiple_deadlines",
                 [],
-                "Please provide one valid deadline.",
+                "请提供一个有效的截止日期。",
             )
         )
         return None
@@ -353,7 +353,7 @@ def _resolve_result_destination(
                     {"id": str(item["id"]), "name": str(item.get("display_name") or "")}
                     for item in matched
                 ],
-                "More than one result destination matches; please pick one.",
+                "匹配到多个结果去向。请明确选择一个。",
             )
         )
         return None, None
@@ -387,7 +387,7 @@ def _resolve_flag(
     if allow and deny:
         ambiguities.append(
             _ambiguity(
-                field, "conflicting_permission", [], "Please clarify this permission explicitly."
+                field, "conflicting_permission", [], "这项授权表述互相冲突。请明确说明是否允许。"
             )
         )
         return False

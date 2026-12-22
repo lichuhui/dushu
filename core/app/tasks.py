@@ -221,10 +221,14 @@ class TaskService:
             and task.deadline_at < moment
             and task.status not in TERMINAL_STATUSES
         )
+        dataset = db.get(Dataset, task.dataset_id) if task.dataset_id else None
+        project = db.get(Project, task.project_id) if task.project_id else None
         return {
             "id": task.id,
             "project_id": task.project_id,
+            "project_name": project.name if project is not None else None,
             "dataset_id": task.dataset_id,
+            "dataset_name": dataset.display_name if dataset is not None else None,
             "task_input_dataset_id": task.task_input_dataset_id,
             "title": task.title,
             "task_type": task.task_type,
@@ -410,6 +414,26 @@ class TaskService:
             )
             parsed = dict(parsed_result["parsed"])
             ambiguities = list(parsed_result["ambiguities"])
+            # Assignees never review their own submissions. If a draft resolves the assignee
+            # to the requester, ask for another member before a task can be confirmed.
+            if parsed.get("assignee_user_id") == actor.id:
+                ambiguities.append(
+                    {
+                        "field": "assignee",
+                        "reason": "self_assignee",
+                        "candidates": [
+                            {"id": str(item["id"]), "name": str(item.get("display_name") or "")}
+                            for item in members
+                            if item["id"] != actor.id
+                        ],
+                        "question": (
+                            "不能把任务分派给自己。执行者不能复核自己的提交。"
+                            "请 @ 另一位成员作为执行者。"
+                        ),
+                    }
+                )
+                parsed["assignee_user_id"] = None
+                parsed["assignee_display_name"] = None
             if parsed.get("article_document_id"):
                 article = next(
                     (doc for doc in documents if doc["id"] == parsed["article_document_id"]), None
@@ -431,7 +455,7 @@ class TaskService:
                                 {"id": dataset.id, "name": dataset.display_name}
                                 for dataset in candidates
                             ],
-                            "question": "Please choose the project dataset scope for this task.",
+                            "question": "请为该任务选择所属项目的数据集范围。",
                         }
                     )
             status = "needs_clarification" if ambiguities else "ready"

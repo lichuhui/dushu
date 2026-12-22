@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  DUSHU_SESSION_INVALID_EVENT,
   DushuApiClient,
   DushuApiError,
   actionForError,
@@ -310,6 +311,35 @@ describe("DushuApiClient request/session behaviour", () => {
     await expect(offline.client.downloadEncryptedExport("export-5")).rejects.toMatchObject({
       code: "network_error",
     });
+  });
+
+  it("notifies the shell and clears the stored session when the core rejects it", async () => {
+    const invalidListener = vi.fn();
+    window.addEventListener(DUSHU_SESSION_INVALID_EVENT, invalidListener);
+    try {
+      const rejected = makeClient(async () =>
+        jsonResponse({ error: { code: "session_invalid", message: "session has been revoked" } }, 401),
+      );
+      rejected.client.setSession(session);
+      await expect(rejected.client.listProjects()).rejects.toMatchObject({
+        code: "session_invalid",
+        status: 401,
+      });
+      expect(rejected.client.sessionToken).toBeNull();
+      expect(rejected.storage.values.has(SESSION_STORAGE_KEY)).toBe(false);
+      expect(invalidListener).toHaveBeenCalledTimes(1);
+
+      // A wrong password is an authentication failure, not an expired session: nothing is cleared.
+      const badLogin = makeClient(async () =>
+        jsonResponse({ error: { code: "invalid_credentials", message: "bad credentials" } }, 401),
+      );
+      await expect(badLogin.client.login("owner@dushu.test", "wrong")).rejects.toMatchObject({
+        code: "invalid_credentials",
+      });
+      expect(invalidListener).toHaveBeenCalledTimes(1);
+    } finally {
+      window.removeEventListener(DUSHU_SESSION_INVALID_EVENT, invalidListener);
+    }
   });
 
   it("covers every typed endpoint wrapper (read, write, query and payload variants)", async () => {
